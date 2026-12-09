@@ -1,0 +1,180 @@
+# 지식 베이스 설정 (요구사항 1, 2)
+# kb_build.fetch 는 아래 download_url 의 파일만 data/raw/ 에 내려받는다.
+
+rule_version: kb-v1
+raw_dir: data/raw
+kb_dir: data/kb
+
+# 정책 문서: 정책브리핑(korea.kr) 공공누리 제1유형(출처표시) 자료
+# format: html 은 기사 본문, pdf/hwpx 는 부처 보도자료 원문 첨부 파일
+documents:
+  - doc_id: D01
+    title: 학자금대출 금리 1.7%로 동결…저금리 전환대출 올해도 시행
+    publisher: 교육부·한국장학재단 (정책브리핑 정책뉴스)
+    published_at: "2024-01-02"
+    source_url: https://www.korea.kr/news/policyNewsView.do?newsId=148924301
+    download_url: https://www.korea.kr/news/policyNewsView.do?newsId=148924301
+    format: html
+    license: 공공누리 제1유형(출처표시)
+  - doc_id: D02
+    title: 국가장학금 지원 늘고 학자금 대출금리 동결…청년 215만명 혜택
+    publisher: 교육부 (정책브리핑 정책뉴스)
+    published_at: "2024-01-11"
+    source_url: https://www.korea.kr/news/policyNewsView.do?newsId=148924709
+    download_url: https://www.korea.kr/news/policyNewsView.do?newsId=148924709
+    format: html
+    license: 공공누리 제1유형(출처표시)
+  - doc_id: D03
+    title: 2026학년도 1학기 학자금대출 1월 5일부터 신청하세요!
+    publisher: 교육부 (보도자료 원문)
+    published_at: "2026-01-04"
+    source_url: https://www.korea.kr/briefing/pressReleaseView.do?newsId=156738168
+    download_url: https://www.korea.kr/common/download.do?fileId=198319148&tblKey=GMN
+    format: hwpx
+    license: 공공누리 제1유형(출처표시)
+  - doc_id: D04
+    title: 창업 1년 내 저소득 청년사업자도 햇살론유스 대출 가능해진다
+    publisher: 금융위원회 (정책브리핑 정책뉴스)
+    published_at: "2024-10-30"
+    source_url: https://www.korea.kr/news/policyNewsView.do?newsId=148935642
+    download_url: https://www.korea.kr/news/policyNewsView.do?newsId=148935642
+    format: html
+    license: 공공누리 제1유형(출처표시)
+  - doc_id: D05
+    title: 햇살론youth가 코로나19로 어려운 청년·대학생을 신속하게 지원합니다!
+    publisher: 금융위원회 (보도자료 원문)
+    published_at: "2020-10-15"
+    source_url: https://www.korea.kr/briefing/pressReleaseView.do?newsId=156415566
+    download_url: https://www.korea.kr/common/download.do?fileId=192611305&tblKey=GMN
+    format: pdf
+    license: 공공누리 제1유형(출처표시)
+  - doc_id: D06
+    title: ’25년 1월부터 청년도약계좌 기여금이 확대됩니다
+    publisher: 금융위원회 (보도자료 원문)
+    published_at: "2024-12-26"
+    source_url: https://www.korea.kr/briefing/pressReleaseView.do?newsId=156667600
+    download_url: https://www.korea.kr/common/download.do?fileId=198001150&tblKey=GMN
+    format: pdf
+    license: 공공누리 제1유형(출처표시)
+  - doc_id: D07
+    title: 청년·금융취약계층 대상 3개 미소금융 대출상품 31일 출시
+    publisher: 금융위원회 (정책브리핑 정책뉴스)
+    published_at: "2026-03-30"
+    source_url: https://www.korea.kr/news/policyNewsView.do?newsId=148961691
+    download_url: https://www.korea.kr/news/policyNewsView.do?newsId=148961691
+    format: html
+    license: 공공누리 제1유형(출처표시)
+  - doc_id: D08
+    title: 올해 정책서민금융 11조 8000억 원 공급…역대 최대 규모
+    publisher: 관계부처 합동 (정책브리핑 정책뉴스)
+    published_at: "2025-02-28"
+    source_url: https://www.korea.kr/news/policyNewsView.do?newsId=148940112
+    download_url: https://www.korea.kr/news/policyNewsView.do?newsId=148940112
+    format: html
+    license: 공공누리 제1유형(출처표시)
+  - doc_id: D09
+    title: 취약계층 긴급생계비 대출 27일 출시…100만원 한도 당일 지급
+    publisher: 금융위원회 (정책브리핑 정책뉴스)
+    published_at: "2023-03-21"
+    source_url: https://www.korea.kr/news/policyNewsView.do?newsId=148912959
+    download_url: https://www.korea.kr/news/policyNewsView.do?newsId=148912959
+    format: html
+    license: 공공누리 제1유형(출처표시)
+  - doc_id: D10
+    title: 취약계층 소액채무 면제…햇살론뱅크 채무자 ‘최장 10년 분할상환’ 지원
+    publisher: 금융위원회 (정책브리핑 정책뉴스)
+    published_at: "2024-10-02"
+    source_url: https://www.korea.kr/news/policyNewsView.do?newsId=148934615
+    download_url: https://www.korea.kr/news/policyNewsView.do?newsId=148934615
+    format: html
+    license: 공공누리 제1유형(출처표시)
+
+# 정책 지표 표: 공공데이터포털 파일데이터 (이용허락범위 제한 없음)
+table:
+  table_id: T01
+  title: 한국장학재단_학자금대출 잔액 현황
+  publisher: 한국장학재단 (공공데이터포털)
+  source_url: https://www.data.go.kr/data/15069135/fileData.do
+  download_url: https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003615981&fileDetailSn=1
+  format: csv
+  license: 이용허락범위 제한 없음
+
+http:
+  user_agent: "Mozilla/5.0 (rag-mission kb_build.fetch)"
+  timeout_sec: 60
+
+# 문서 본문 추출 뒤 지우는 부분 (개인정보: 보도자료 담당자 이름과 전화번호, 이메일)
+redact:
+  drop_line_patterns:
+    - '0\d{1,2}[-)]\s?\d{3,4}-\d{4}'   # 전화번호가 있는 줄
+    - '^\s*(책\s*임\s*자|담\s*당\s*자)'  # 담당자 표의 줄
+    - '[\w.+-]+@[\w-]+\.[\w.]+'          # 이메일이 있는 줄
+    - '^[가-힣](\s?[가-힣]){1,3}\s*(사무관|서기관|주무관|팀장|과장|부장|차장|대리|연구원)$'  # "이 정 찬 사무관"
+    - '(과장|부장|팀장)$'                 # 담당자 직위만 있는 줄
+  # 시작 줄부터 끝 줄 직전까지 통째로 지우는 구간 (HWPX 보도자료 붙임의 담당자 표)
+  drop_blocks:
+    - start: '^담당\s*부서$'
+      end: '^붙임\s*\d+$'
+
+# 청크 분할 기준 (요구사항 2: 설정 파일에서 읽는다)
+chunking:
+  max_chars: 500        # 청크 하나의 최대 글자 수 (제목 머리말 제외)
+  overlap_chars: 100    # 앞 청크 끝부분을 다음 청크에 겹쳐 넣는 글자 수
+  min_line_chars: 2     # 이보다 짧은 줄은 버림
+  title_prefix: true    # 청크 앞에 "[문서 제목 | 게시일]"을 붙임
+
+# 표의 열 선택 규칙: 원본 열 -> policy_table.csv 열
+table_columns:
+  - source: 기준년월
+    name: base_ym
+    type: string
+    unit: ""
+    description: 자료 기준 연월(YYYY-MM)
+  - source: 상품명
+    name: product
+    type: string
+    unit: ""
+    description: 학자금대출 상품명(예 일반상환학자금_등록금, 취업후상환학자금_생활비)
+  - source: 대출년도
+    name: loan_year
+    type: integer
+    unit: 년
+    description: 학자금대출을 실행한 연도
+  - source: 대출학기
+    name: loan_term
+    type: integer
+    unit: 학기
+    description: 대출을 실행한 학기(1, 2, 3학기제의 3)
+  - source: 대출금액
+    name: loan_amount_won
+    type: integer
+    unit: 원
+    description: 해당 연도·학기·상품으로 실행한 대출금액 합계
+  - source: 대출잔액
+    name: balance_won
+    type: integer
+    unit: 원
+    description: 기준년월에 남아 있는 대출잔액(정상계좌와 연체 1~6개월 미만 계좌)
+  - source: 대출금리
+    name: rate_pct
+    type: number
+    unit: "%"
+    description: 해당 대출의 금리(연 %)
+
+# 파생 열: 원본에 없는 열 (DATA_CARD 원본 대비 변경에 기록)
+derived_columns:
+  - name: loan_amount_eok
+    from: loan_amount_won
+    divide_by: 100000000
+    round: 2
+    type: number
+    unit: 억원
+    description: 대출금액을 억원 단위로 바꾼 값(소수 둘째 자리 반올림)
+
+# 문서 검색 인덱스 (검색 방법은 TF-IDF 하나만 사용)
+index:
+  method: tfidf
+  analyzer: char_wb
+  ngram_min: 2
+  ngram_max: 4
+  sublinear_tf: true

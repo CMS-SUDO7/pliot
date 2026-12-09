@@ -1,0 +1,12 @@
+# 원본 자료는 저장소에서 제외 (요구사항 1)
+data/raw/
+# 비밀 값
+.env
+*.key
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# 미션 제공 자료 원본 (저장소에 넣지 않음)
+A-N-05*.zip

@@ -1,0 +1,9 @@
+{
+  "purpose": "kb_build.validate 오류 검출 확인용 데이터",
+  "errors": {
+    "missing_source_field": "D01#c001 source_url 빈 값",
+    "duplicate_chunk_id": "D01#c003 -> D01#c002",
+    "non_numeric_value": "R0001 loan_amount_won = N/A",
+    "manifest_hash_mismatch": "documents.csv 해시를 0으로 바꿈"
+  }
+}

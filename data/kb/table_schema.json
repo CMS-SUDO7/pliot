@@ -1,0 +1,68 @@
+{
+  "table_id": "T01",
+  "title": "한국장학재단_학자금대출 잔액 현황",
+  "columns": [
+    {
+      "name": "row_id",
+      "type": "string",
+      "unit": "",
+      "description": "행 ID(R+네 자리)"
+    },
+    {
+      "name": "base_ym",
+      "type": "string",
+      "unit": "",
+      "description": "자료 기준 연월(YYYY-MM)",
+      "source_column": "기준년월"
+    },
+    {
+      "name": "product",
+      "type": "string",
+      "unit": "",
+      "description": "학자금대출 상품명(예 일반상환학자금_등록금, 취업후상환학자금_생활비)",
+      "source_column": "상품명"
+    },
+    {
+      "name": "loan_year",
+      "type": "integer",
+      "unit": "년",
+      "description": "학자금대출을 실행한 연도",
+      "source_column": "대출년도"
+    },
+    {
+      "name": "loan_term",
+      "type": "integer",
+      "unit": "학기",
+      "description": "대출을 실행한 학기(1, 2, 3학기제의 3)",
+      "source_column": "대출학기"
+    },
+    {
+      "name": "loan_amount_won",
+      "type": "integer",
+      "unit": "원",
+      "description": "해당 연도·학기·상품으로 실행한 대출금액 합계",
+      "source_column": "대출금액"
+    },
+    {
+      "name": "balance_won",
+      "type": "integer",
+      "unit": "원",
+      "description": "기준년월에 남아 있는 대출잔액(정상계좌와 연체 1~6개월 미만 계좌)",
+      "source_column": "대출잔액"
+    },
+    {
+      "name": "rate_pct",
+      "type": "number",
+      "unit": "%",
+      "description": "해당 대출의 금리(연 %)",
+      "source_column": "대출금리"
+    },
+    {
+      "name": "loan_amount_eok",
+      "type": "number",
+      "unit": "억원",
+      "description": "대출금액을 억원 단위로 바꾼 값(소수 둘째 자리 반올림)",
+      "derived_from": "loan_amount_won"
+    }
+  ]
+}

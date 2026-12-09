@@ -1,0 +1,5 @@
+# 줄바꿈을 LF로 고정: 체크아웃 때 CRLF로 바뀌면 manifest.json의 SHA-256이 어긋난다
+* text=auto eol=lf
+*.joblib binary
+*.pdf binary
+*.hwpx binary

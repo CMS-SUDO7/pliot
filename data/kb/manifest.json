@@ -1,0 +1,35 @@
+{
+  "rule_version": "kb-v1",
+  "python": "3.12.16",
+  "libraries": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pypdf": "7.3.1",
+    "PyYAML": "6.0.4",
+    "scikit-learn": "1.9.1"
+  },
+  "chunking": {
+    "max_chars": 500,
+    "overlap_chars": 100,
+    "min_line_chars": 2,
+    "title_prefix": true
+  },
+  "index": {
+    "method": "tfidf",
+    "analyzer": "char_wb",
+    "ngram_min": 2,
+    "ngram_max": 4,
+    "sublinear_tf": true
+  },
+  "counts": {
+    "documents": 10,
+    "chunks": 60,
+    "table_rows": 206
+  },
+  "files": {
+    "chunks.jsonl": "e547598a5cdeb5cbe6fec3d49795bf4c2f09a41c02da9305ad34e3dc8bb15ec1",
+    "documents.csv": "e830bc90413cf5c521d95b5df4158175da86acfff7b390a425144d79d8f1cb11",
+    "policy_table.csv": "65d1283b279a512a4b665b6c116d93ecda771cff4bfb4c5cbf1deb220a062a57",
+    "table_schema.json": "be38b1d47fe5a410355c7954fdd3709e73ec86ec372ddcea118593688f102122"
+  }
+}

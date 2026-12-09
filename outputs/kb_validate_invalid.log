@@ -1,0 +1,12 @@
+$ python -m kb_build.validate --config configs/kb.yaml --input data/kb/invalid_cases
+input=data/kb/invalid_cases
+documents=10 chunks=60 table_rows=206 numeric_columns=6
+[Pass] 청크 읽힘 (읽은 청크 60개, 읽지 못한 줄 [])
+[Fail] 청크 출처 필드(source_url, license, retrieved_at) 비어 있지 않음 (빈 출처 필드 청크 1개 ['D01#c001'])
+[Fail] chunk_id 고유성 (중복 1개 ['D01#c002'])
+[Pass] 문서 수 8 이상 (documents=10)
+[Pass] 표 행 수 100 이상과 숫자 열 3개 이상 (table_rows=206 numeric_columns=6)
+[Pass] row_id 고유성 (중복 0개 [])
+[Fail] 숫자 열의 모든 값이 숫자로 변환됨 (변환 실패 1개 [('R0001', 'loan_amount_won', 'N/A')])
+[Fail] manifest.json에 기록한 SHA-256 일치 (불일치 ['documents.csv'])
+exit=1
