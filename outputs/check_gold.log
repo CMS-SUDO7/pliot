@@ -1,0 +1,11 @@
+$ python -m agent_eval.check_gold --config configs/eval.yaml
+eval_dir=data/eval kb_dir=data/kb
+[Pass] 질문과 정답의 question_id 짝 일치 (문제 0건 [])
+[Pass] qtype 값 (정답 키 7개, tol 0 이상 0.01 이하) (문제 0건 [])
+[Pass] 분할별 유형별 수량 (dev=40 eval=20 dry_run=5 문제 [])
+[Pass] evidence_ids의 쪽 ID와 row_id 존재 (근거 116개 중 없음 0개 [])
+[Pass] calc_spec 재계산 값과 expected 일치 (계산 문항 26개 중 문제 0건 [])
+[Pass] no_evidence 규칙 (no_evidence 13개, 문제 0건 [])
+[Pass] 분할 사이 질문 문장 겹침 0 (겹침 0개 [])
+[Pass] data/eval/manifest.json에 기록한 SHA-256 일치 (파일 6개, 불일치 [])
+exit=0

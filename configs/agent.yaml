@@ -1,0 +1,9 @@
+# 에이전트 설정 (요구사항 4, 5)
+kb_dir: data/kb
+
+# 문서 검색 (검색 방법은 kb.yaml index 의 TF-IDF 하나)
+search:
+  k: 4            # search_docs 가 가져올 청크 수 (모델 컨텍스트 4~8K를 고려해 작게)
+
+# 에이전트 루프
+max_steps: 6      # 질문 하나에 허용하는 모델 호출 횟수 상한

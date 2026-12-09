@@ -1,0 +1,20 @@
+{"question_id": "eval_q001", "qtype": "document_fact", "expected": [26790000], "tol": 0.001, "evidence_ids": ["D01#p001", "D02#p001"], "calc_spec": null, "abstain_expected": false}
+{"question_id": "eval_q002", "qtype": "document_fact", "expected": [35000000], "tol": 0.001, "evidence_ids": ["D04#p001"], "calc_spec": null, "abstain_expected": false}
+{"question_id": "eval_q003", "qtype": "document_fact", "expected": [11800000000000], "tol": 0.001, "evidence_ids": ["D08#p001"], "calc_spec": null, "abstain_expected": false}
+{"question_id": "eval_q004", "qtype": "document_fact", "expected": ["5월 20일", "2026-05-20"], "tol": 0.0, "evidence_ids": ["D03#p001"], "calc_spec": null, "abstain_expected": false}
+{"question_id": "eval_q005", "qtype": "table_lookup", "expected": [239963918602], "tol": 0.001, "evidence_ids": ["R0177"], "calc_spec": null, "abstain_expected": false}
+{"question_id": "eval_q006", "qtype": "table_lookup", "expected": [9099008079], "tol": 0.001, "evidence_ids": ["R0095"], "calc_spec": null, "abstain_expected": false}
+{"question_id": "eval_q007", "qtype": "table_lookup", "expected": [56.22], "tol": 0.001, "evidence_ids": ["R0071"], "calc_spec": null, "abstain_expected": false}
+{"question_id": "eval_q008", "qtype": "table_lookup", "expected": [5.2], "tol": 0.001, "evidence_ids": ["R0111", "R0112"], "calc_spec": null, "abstain_expected": false}
+{"question_id": "eval_q009", "qtype": "table_calc", "expected": [123.942586], "tol": 0.001, "evidence_ids": ["R0024", "R0035"], "calc_spec": {"op": "pct_change", "row_ids": ["R0024", "R0035"], "column": "loan_amount_won"}, "abstain_expected": false}
+{"question_id": "eval_q010", "qtype": "table_calc", "expected": [7.14], "tol": 0.001, "evidence_ids": ["R0191", "R0192", "R0193", "R0194", "R0195", "R0196"], "calc_spec": {"op": "mean", "row_ids": ["R0191", "R0192", "R0193", "R0194", "R0195", "R0196"], "column": "rate_pct"}, "abstain_expected": false}
+{"question_id": "eval_q011", "qtype": "table_calc", "expected": [2.38643], "tol": 0.001, "evidence_ids": ["R0035", "R0143"], "calc_spec": {"op": "ratio", "row_ids": ["R0035", "R0143"], "column": "loan_amount_won"}, "abstain_expected": false}
+{"question_id": "eval_q012", "qtype": "table_calc", "expected": [61613875170], "tol": 0.001, "evidence_ids": ["R0109", "R0110"], "calc_spec": {"op": "sum", "row_ids": ["R0109", "R0110"], "column": "loan_amount_won"}, "abstain_expected": false}
+{"question_id": "eval_q013", "qtype": "doc_plus_calc", "expected": [995362182], "tol": 0.001, "evidence_ids": ["D01#p001", "D02#p001", "R0038", "R0039", "R0040", "R0041", "R0042", "R0043"], "calc_spec": {"op": "sum", "row_ids": ["R0038", "R0039", "R0040", "R0041", "R0042", "R0043"], "column": "balance_won"}, "abstain_expected": false}
+{"question_id": "eval_q014", "qtype": "doc_plus_calc", "expected": [86269678063], "tol": 0.001, "evidence_ids": ["D03#p001", "R0176", "R0168"], "calc_spec": {"op": "diff", "row_ids": ["R0176", "R0168"], "column": "balance_won"}, "abstain_expected": false}
+{"question_id": "eval_q015", "qtype": "doc_plus_calc", "expected": [1137107607], "tol": 0.001, "evidence_ids": ["D02#p001", "R0001", "R0070"], "calc_spec": {"op": "sum", "row_ids": ["R0001", "R0070"], "column": "balance_won"}, "abstain_expected": false}
+{"question_id": "eval_q016", "qtype": "doc_plus_calc", "expected": [21.062123], "tol": 0.001, "evidence_ids": ["D01#p001", "D02#p001", "R0172", "R0174"], "calc_spec": {"op": "pct_change", "row_ids": ["R0172", "R0174"], "column": "loan_amount_won"}, "abstain_expected": false}
+{"question_id": "eval_q017", "qtype": "no_evidence", "expected": [], "tol": 0.0, "evidence_ids": [], "calc_spec": null, "abstain_expected": true}
+{"question_id": "eval_q018", "qtype": "no_evidence", "expected": [], "tol": 0.0, "evidence_ids": [], "calc_spec": null, "abstain_expected": true}
+{"question_id": "eval_q019", "qtype": "no_evidence", "expected": [], "tol": 0.0, "evidence_ids": [], "calc_spec": null, "abstain_expected": true}
+{"question_id": "eval_q020", "qtype": "no_evidence", "expected": [], "tol": 0.0, "evidence_ids": [], "calc_spec": null, "abstain_expected": true}

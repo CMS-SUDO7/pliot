@@ -1,0 +1,8 @@
+{
+  "data/eval/gold_dev.jsonl": "16dbcd39d37b223e551155ea5e78feb42ae4a649f2706bf8f1185983ae7eb00b",
+  "data/eval/gold_dry_run.jsonl": "ec3f68abee2287bc23c55e46b843018bc03232e305e50d9adc5a68b9afd4d5eb",
+  "data/eval/gold_eval.jsonl": "bd64213d11cae3847ca9495a6db1e7931a0f6e1c0b6a9c7d3e58b37861088e2e",
+  "data/eval/questions_dev.jsonl": "5bb63d235855f8a3d4ba4b758efad5d719bf4f29064f1486cd9ac89e8dd4453b",
+  "data/eval/questions_dry_run.jsonl": "71461bcf846e6da716bf974913b1952b63a506c9f285ea421740c27c17fd2b75",
+  "data/eval/questions_eval.jsonl": "dc9f321b7b123fcfdd94a6b9cab4f8ed72ef5ac4391a8c65183d88a27a9e7ac8"
+}

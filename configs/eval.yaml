@@ -1,0 +1,19 @@
+# 평가셋 설정 (요구사항 3)
+# python -m agent_eval.make_eval --config configs/eval.yaml   작업지 -> jsonl, manifest 동결
+# python -m agent_eval.check_gold --config configs/eval.yaml  평가셋 검증
+
+eval_dir: data/eval
+kb_dir: data/kb
+worksheet: docs/eval_worksheet.csv
+log: outputs/check_gold.log
+
+splits: [dev, eval, dry_run]
+qtypes: [document_fact, table_lookup, table_calc, doc_plus_calc, no_evidence]
+calc_qtypes: [table_calc, doc_plus_calc]
+
+# 분할마다 유형별 문항 수
+per_qtype: {dev: 8, eval: 4, dry_run: 1}
+
+# 숫자 정답의 상대 허용 오차 상한, expected가 0일 때의 절대 허용 오차
+max_tol: 0.01
+zero_abs_tol: 0.01

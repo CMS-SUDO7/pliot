@@ -1,0 +1,5 @@
+{"question_id": "dry_run_q001", "qtype": "document_fact", "expected": [1.7], "tol": 0.001, "evidence_ids": ["D01#p001", "D02#p001"], "calc_spec": null, "abstain_expected": false}
+{"question_id": "dry_run_q002", "qtype": "table_lookup", "expected": [2.9], "tol": 0.001, "evidence_ids": ["R0014"], "calc_spec": null, "abstain_expected": false}
+{"question_id": "dry_run_q003", "qtype": "table_calc", "expected": [384557415813], "tol": 0.001, "evidence_ids": ["R0143", "R0144"], "calc_spec": {"op": "sum", "row_ids": ["R0143", "R0144"], "column": "loan_amount_won"}, "abstain_expected": false}
+{"question_id": "dry_run_q004", "qtype": "doc_plus_calc", "expected": [42.209245], "tol": 0.001, "evidence_ids": ["D01#p001", "D02#p001", "R0064", "R0066"], "calc_spec": {"op": "pct_change", "row_ids": ["R0064", "R0066"], "column": "loan_amount_won"}, "abstain_expected": false}
+{"question_id": "dry_run_q005", "qtype": "no_evidence", "expected": [], "tol": 0.0, "evidence_ids": [], "calc_spec": null, "abstain_expected": true}
