@@ -4,7 +4,8 @@
   "inputs": [
     "configs/agent.yaml",
     "data/eval/questions_dry_run.jsonl",
-    "prompts/agent_v1.md",
+    "prompts/agent_v2.md",
+    "prompts/agent_v2_reask.md",
     "data/kb/chunks.jsonl",
     "data/kb/index/tfidf.joblib",
     "data/kb/policy_table.csv",

@@ -1,0 +1,12 @@
+question_id,qtype,flags,answer_text
+eval_q002,document_fact,wrong_answer,2024년 1학기 햇살론유스 대출 정보를 찾을 수 없습니다. 햇살론유스는 학자금 대출 상품이 아니므로 표에서 찾을 수 없는 결과입니다.
+eval_q003,document_fact,wrong_answer,"INALID TOOL CALL: 이전에 호출한 도구들은 search_docs, query_table, calculate, answer 중에서 선택해야 합니다. 현재 질문에 대해 search_docs를 다시 호출하여 정책서민금융 공급 규모에 대한 정보를 찾아보겠습니다. { ""name"": ""search_docs"", ""arguments"": { ""k"": 5, ""query"": ""2025년 정책서민금융 공급 규모"" } }"
+eval_q004,document_fact,wrong_answer,"2026학년도 1학기 학자금대출 신청은 1월 5일부터 가능하며, 5월 20일까지 신청이 가능합니다. citations: [""D03#c002"", ""D03#c001"", ""D03#c004""] final_value: 2026-05-20 answer_text: 2026학년도 1학기 학자금대출 신청은 1월 5일부터 시작되며, 5월 20일까지 신청이 가능합니다."
+eval_q008,table_lookup,wrong_answer,"대출금액이 더 큰 행의 대출금액은 61228398050원이고, 이 행의 금리는 5.2%입니다. citations: [""R0112""] final_value: 5.2 answer_text: ""취업후상환학자금_등록금 2010년 2학기 대출 중 대출금액이 더 큰 행의 금리는 5.2%입니다."""
+eval_q009,table_calc,wrong_answer;not_grounded;calc_mismatch,2020년과 2025년 사이 일반상환학자금_등록금 1학기 대출금액은 68.69% 증가했습니다.
+eval_q011,table_calc,wrong_answer,2025년 1학기 일반상환학자금_등록금 대출금액은 취업후상환학자금_등록금 대출금액의 약 2.39배입니다.
+eval_q013,doc_plus_calc,wrong_answer;calc_mismatch,"2024년 제3차 저금리 전환대출의 대상 기간에 실행된 일반상환학자금_생활비 대출의 대출잔액 합계는 156,834,084,459 원입니다."
+eval_q014,doc_plus_calc,wrong_answer;calc_mismatch,2026학년도 1학기의 취업후상환학자금_생활비 대출잔액 정보가 제공된 데이터에서 확인할 수 없습니다.
+eval_q015,doc_plus_calc,wrong_answer;not_grounded;calc_mismatch,"2012학년도 2학기 일반상환학자금 상품에 대한 제3차 저금리 전환대출 대상 금리 범위의 최고 금리가 적용된 행들의 대출잔액 합계는 247,781,455,800 원입니다."
+eval_q016,doc_plus_calc,wrong_answer;calc_mismatch,"{""name"": ""answer"", ""arguments"": {""final_value"": -351, ""answer_text"": ""2023년 2학기 생활비대출 연간 한도가 400만 원으로 확대된 후, 취업후상환학자금_생활비 대출금액은 전년 같은 학기보다 3.51% 줄어들었습니다."", ""citations"": [""D02#c003"", ""R0173""], ""abstained"": false}}"
+eval_q017,no_evidence,wrong_answer;not_grounded,2026년 햇살론유스의 대출 금리는 3.6%~4.5% 사이입니다.

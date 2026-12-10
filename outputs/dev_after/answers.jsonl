@@ -1,0 +1,40 @@
+{"question_id": "dev_q001", "final_value": -9000, "answer_text": "2025년 1월부터 청년도약계좌의 월 최대 기여금은 24,000원에서 33,000원으로 9,000원 늘어났습니다.", "citations": ["D06#c001", "D06#c005"], "abstained": false}
+{"question_id": "dev_q002", "final_value": 4.5, "answer_text": "2026년 3월 출시된 청년 미래이음 대출의 대출금리는 연 4.5%입니다.", "citations": ["D07#c001"], "abstained": false}
+{"question_id": "dev_q003", "final_value": 1000000, "answer_text": "2023년 3월 출시된 소액생계비대출에서 자금용처 증빙 없이 처음 받을 수 있는 대출금액은 100만원입니다.", "citations": ["D09#c001"], "abstained": false}
+{"question_id": "dev_q004", "final_value": null, "answer_text": "quiry_docs로 찾은 정보에 따르면, 2020년 8월 특례보증이 시행된 이후 햇살론youth의 일반생활자금 지원은 반기당 300만원에서 500만원으로 확대되었습니다. 그러나 2020년 1학기 햇살론youth 일반생활자금에 대한 대출금액 데이터는 표에 존재하지 않습니다.\n\n따라서, 2020년 8월 특례보증 시행 이후 햇살론youth의 1인당 평균 공급금액을 구할 수 없습니다.\n\n{\"name\": \"answer\", \"arguments\": {\"abstained\": true, \"answer_text\": \"2020년 8월 특례보증 시행 이후 햇살론youth의 1인당 평균 공급금액을 구할 수 없습니다. 햇살론youth 일반생활자금에 대한 2020년 1학기 데이터가 표에 존재하지 않기 때문입니다.\", \"citations\": [\"D05#c004\", \"D05#c001\"]}}", "citations": [], "abstained": true}
+{"question_id": "dev_q005", "final_value": 10, "answer_text": "2024년 10월 2일 정부가 발표한 서민 등 취약계층 금융지원 확대 방안에 따르면, 햇살론뱅크 이용자에게는 최장 10년의 분할상환 기간이 지원됩니다.", "citations": ["D10#c001", "D10#c009", "D10#c002"], "abstained": false}
+{"question_id": "dev_q006", "final_value": 10000000, "answer_text": "2026년 3월 발표에서 34세 이하 자영업자의 미소금융 운영자금 대출 한도는 기존 2000만 원에서 최대 3000만 원으로 확대되었으며, 이로 인해 한도는 1000만 원 증가하였습니다.", "citations": ["D07#c002"], "abstained": false}
+{"question_id": "dev_q007", "final_value": 1000000000, "answer_text": "2025년 2월 발표에서 햇살론 유스 공급액은 2조 원에서 3조 원으로 확대되었으며, 이는 1조 원이 늘어난 것으로 나타났습니다.", "citations": ["D08#c003", "D04#c001"], "abstained": false}
+{"question_id": "dev_q008", "final_value": 7, "answer_text": "2024년 10월 발표된 방안에 따르면 채무자에 대한 추심횟수는 7일 7회로 제한됩니다.", "citations": ["D10#c006"], "abstained": false}
+{"question_id": "dev_q009", "final_value": 730, "answer_text": "2009년 1학기 은행대출보증_등록금 대출의 금리는 7.3%였습니다.", "citations": ["R0190"], "abstained": false}
+{"question_id": "dev_q010", "final_value": 3303720, "answer_text": "2025년 1학기 일반상환학자금_WEST연수비의 대출잔액은 3303720원입니다.", "citations": ["R0093"], "abstained": false}
+{"question_id": "dev_q011", "final_value": 2560000, "answer_text": "2012년 3학기 일반상환학자금_등록금의 대출금액은 2560000원입니다.", "citations": ["R0008"], "abstained": false}
+{"question_id": "dev_q012", "final_value": 31692639230, "answer_text": "2022년 2학기 한국장학재단 일반전환대출의 대출잔액은 316,926,392,300 원입니다.", "citations": ["R0104"], "abstained": false}
+{"question_id": "dev_q013", "final_value": 2.25, "answer_text": "2017년 2학기 일반상환학자금_생활비의 금리는 2.25%입니다.", "citations": ["R0053"], "abstained": false}
+{"question_id": "dev_q014", "final_value": 1027740, "answer_text": "2006년 2학기 은행대출보증_생활비 대출금액은 1027740원입니다.", "citations": ["R0191"], "abstained": false}
+{"question_id": "dev_q015", "final_value": 93174416360, "answer_text": "2019년 2학기 취업후상환학자금_등록금의 대출잔액은 93174416360원입니다.", "citations": ["R0132"], "abstained": false}
+{"question_id": "dev_q016", "final_value": 207.69, "answer_text": "2015년 1학기 한국장학재단 든든전환대출의 대출금액은 207.69 억원입니다.", "citations": ["R0179"], "abstained": false}
+{"question_id": "dev_q017", "final_value": 20092328493, "answer_text": "2025년 2학기 취업후상환학자금_생활비의 대출잔액은 2025년 1학기 대출잔액보다 20092328493원 많습니다.", "citations": ["R0177", "R0176"], "abstained": false}
+{"question_id": "dev_q018", "final_value": 35815916508, "answer_text": "학점은행제 학습자 학자금대출 전체 행의 대출잔액 합계는 35815916508원입니다.", "citations": ["R0095", "R0096", "R0097", "R0098"], "abstained": false}
+{"question_id": "dev_q019", "final_value": -33.03, "answer_text": "2018년과 2019년 사이 일반상환학자금_WEST연수비 1학기 대출금액은 약 33.03% 줄어들었습니다.", "citations": ["R0085", "R0083"], "abstained": false}
+{"question_id": "dev_q020", "final_value": null, "answer_text": "2014년 2학기와 2015년 1학기 한국장학재단 일반전환대출의 대출금액 합계는 335627261883원입니다.", "citations": [], "abstained": true}
+{"question_id": "dev_q021", "final_value": 11630420404, "answer_text": "2024년 2학기 일반상환학자금_생활비 대출잔액은 2024년 1학기 대출잔액보다 11630420404원 많습니다.", "citations": ["R0067", "R0066"], "abstained": false}
+{"question_id": "dev_q022", "final_value": 1.1, "answer_text": "2025년 1학기 취업후상환학자금_생활비 대출금액은 같은 학기 일반상환학자금_생활비 대출금액의 1.1배입니다.", "citations": ["R0176", "R0068"], "abstained": false}
+{"question_id": "dev_q023", "final_value": -25.64, "answer_text": "2009년 2학기와 2013년 1학기 사이의 일반상환학자금_등록금 금리는 약 -25.64% 변했으며, 금리는 감소했습니다.", "citations": ["D02#c003", "D01#c001"], "abstained": false}
+{"question_id": "dev_q024", "final_value": 1040542278, "answer_text": "2009년 은행대출보증_등록금생활비 상품의 대출잔액 합계는 1040542278 원입니다.", "citations": ["R0205", "R0206"], "abstained": false}
+{"question_id": "dev_q025", "final_value": 561.61, "answer_text": "2009년 2학기와 2012년 2학기 사이 일반상환학자금_등록금 대출금액은 561.61% 증가했습니다.", "citations": ["D01#c001", "D01#c002", "D02#c003"], "abstained": false}
+{"question_id": "dev_q026", "final_value": null, "answer_text": "max_steps(6) 도달", "citations": [], "abstained": true}
+{"question_id": "dev_q027", "final_value": 411783587, "answer_text": "2009년 2학기 일반상환학자금_등록금 대출잔액 합계는 411,783,587원입니다.", "citations": ["D02#c003", "R0001"], "abstained": false}
+{"question_id": "dev_q028", "final_value": 3201107710, "answer_text": "2009학년도 2학기 일반상환학자금_등록금생활비 대출금액의 합계는 320,110,771,000원입니다.", "citations": ["D01#c004"], "abstained": false}
+{"question_id": "dev_q029", "final_value": null, "answer_text": "2024학년도 학자금대출 금리와 같은 금리가 처음 적용된 해의 일반상환학자금_생활비 1·2학기 대출금액 합계에 대한 정보를 찾을 수 없습니다.", "citations": [], "abstained": true}
+{"question_id": "dev_q030", "final_value": 32.79, "answer_text": "2025년 2학기 취업후상환학자금_등록금 대출금액은 2020년 2학기 대비 32.79% 늘어났습니다. 이는 6년 연속 1.7% 금리 동결의 첫해인 2020년과 비교한 결과입니다.", "citations": ["D01#c001", "D01#c004", "R0133", "R0144"], "abstained": false}
+{"question_id": "dev_q031", "final_value": 39830253063, "answer_text": "생활비대출 연간 한도가 확대되기 직전 해의 일반상환학자금_생활비 1·2학기 대출잔액 평균은 3,983,025,3063 원입니다.", "citations": ["D01#c002", "R0038", "R0039", "R0040", "R0041", "R0042", "R0043", "R0044", "R0045", "R0046", "R0047", "R0048", "R0049", "R0050", "R0051", "R0052", "R0053", "R0054", "R0055", "R0056", "R0057", "R0058", "R0059", "R0060", "R0061", "R0062", "R0063", "R0064", "R0065", "R0066", "R0067", "R0068", "R0069"], "abstained": false}
+{"question_id": "dev_q032", "final_value": 2.23, "answer_text": "2024년 1학기 일반상환학자금_등록금 대출금액은 취업후상환학자금_등록금 대출금액의 2.23배입니다.", "citations": ["D02#c003", "R0032", "R0141"], "abstained": false}
+{"question_id": "dev_q033", "final_value": 347000000000, "answer_text": "2025년도 청년도약계좌 사업 예산은 34,700억 원으로, 2026년도에도 비슷한 수준의 예산이 확보될 것으로 보입니다.", "citations": ["D06#c005"], "abstained": false}
+{"question_id": "dev_q034", "final_value": null, "answer_text": "문서와 표에서 2026년 3월 출시된 금융취약계층 생계자금 대출의 공급 목표액에 대한 정보를 찾을 수 없습니다.", "citations": [], "abstained": true}
+{"question_id": "dev_q035", "final_value": null, "answer_text": "search_docs와 query_table을 통해 청년 미래이음 대출의 누적 공급 실적을 확인했으나, 해당 정보를 찾을 수 없습니다. 이에 따라, 청년 미래이음 대출의 누적 공급 실적에 대한 정보를 찾을 수 없습니다.\n\nabstained: true\nfinal_value: null\ncitations: []\n\nanswer_text: 청년 미래이음 대출의 누적 공급 실적에 대한 정보를 찾을 수 없습니다. 제공된 자료와 표에는 해당 정보가 포함되어 있지 않습니다.", "citations": [], "abstained": true}
+{"question_id": "dev_q036", "final_value": null, "answer_text": "사잇돌 대출의 1인당 대출 한도에 대한 정보를 찾을 수 없습니다. 따라서 이 질문에 대한 답변을 보류합니다.\n\n{\"name\": \"answer\", \"arguments\": {\"final_value\": null, \"answer_text\": \"문서에서 사잇돌 대출의 1인당 대출 한도에 대한 정보를 찾을 수 없습니다.\", \"citations\": [\"D08#c005\", \"D08#c001\"], \"abstained\": true}}", "citations": [], "abstained": true}
+{"question_id": "dev_q037", "final_value": null, "answer_text": "연체율에 대한 정보가 제공된 문서에서 찾을 수 없습니다.", "citations": [], "abstained": true}
+{"question_id": "dev_q038", "final_value": null, "answer_text": "2024년 청년도약계좌 중도해지자 수에 대한 정보가 제공된 문서에서 찾을 수 없습니다.", "citations": [], "abstained": true}
+{"question_id": "dev_q039", "final_value": 1.7, "answer_text": "2012년 1학기의 학자금대출 금리는 1.7%로 동결되었다.", "citations": ["D01#c001", "D02#c003", "D03#c001"], "abstained": false}
+{"question_id": "dev_q040", "final_value": 12000000, "answer_text": "햇살론15의 1인당 대출 한도는 1200만 원입니다.", "citations": ["D04#c001"], "abstained": false}

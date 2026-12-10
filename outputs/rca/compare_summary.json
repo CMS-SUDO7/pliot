@@ -1,0 +1,113 @@
+{
+  "before": {
+    "answer_accuracy": 0.25,
+    "groundedness": 0.95,
+    "calc_accuracy": 0.0,
+    "by_qtype": {
+      "document_fact": {
+        "n": 4,
+        "answer_accuracy": 0.25,
+        "groundedness": 1.0
+      },
+      "table_lookup": {
+        "n": 4,
+        "answer_accuracy": 0.0,
+        "groundedness": 0.75
+      },
+      "table_calc": {
+        "n": 4,
+        "answer_accuracy": 0.0,
+        "groundedness": 1.0,
+        "calc_accuracy": 0.0
+      },
+      "doc_plus_calc": {
+        "n": 4,
+        "answer_accuracy": 0.0,
+        "groundedness": 1.0,
+        "calc_accuracy": 0.0
+      },
+      "no_evidence": {
+        "n": 4,
+        "answer_accuracy": 1.0,
+        "groundedness": 1.0,
+        "abstain_accuracy": 1.0
+      }
+    },
+    "failures_by_cause": {
+      "검색": 0,
+      "추론": 6,
+      "계산": 0,
+      "프롬프트": 2,
+      "도구 정의": 7
+    }
+  },
+  "after": {
+    "answer_accuracy": 0.45,
+    "groundedness": 0.85,
+    "calc_accuracy": 0.375,
+    "by_qtype": {
+      "document_fact": {
+        "n": 4,
+        "answer_accuracy": 0.25,
+        "groundedness": 1.0
+      },
+      "table_lookup": {
+        "n": 4,
+        "answer_accuracy": 0.75,
+        "groundedness": 1.0
+      },
+      "table_calc": {
+        "n": 4,
+        "answer_accuracy": 0.5,
+        "groundedness": 0.75,
+        "calc_accuracy": 0.75
+      },
+      "doc_plus_calc": {
+        "n": 4,
+        "answer_accuracy": 0.0,
+        "groundedness": 0.75,
+        "calc_accuracy": 0.0
+      },
+      "no_evidence": {
+        "n": 4,
+        "answer_accuracy": 0.75,
+        "groundedness": 0.75,
+        "abstain_accuracy": 0.75
+      }
+    },
+    "failures_by_cause": {
+      "검색": 2,
+      "추론": 6,
+      "계산": 0,
+      "프롬프트": 3,
+      "도구 정의": 0
+    }
+  },
+  "regressions": [
+    "eval_q017"
+  ],
+  "gates": {
+    "rca_coverage": {
+      "passed": true,
+      "failed_questions": 15,
+      "classified": 15,
+      "missing": []
+    },
+    "comparison_valid": {
+      "passed": true,
+      "recorded_gold_sha256": "bd64213d11cae3847ca9495a6db1e7931a0f6e1c0b6a9c7d3e58b37861088e2e",
+      "before_gold_sha256": "bd64213d11cae3847ca9495a6db1e7931a0f6e1c0b6a9c7d3e58b37861088e2e",
+      "after_gold_sha256": "bd64213d11cae3847ca9495a6db1e7931a0f6e1c0b6a9c7d3e58b37861088e2e",
+      "all_cause_keys": true,
+      "after_failures_classified": "11/11"
+    }
+  },
+  "improvement": {
+    "accuracy_not_lower": true,
+    "reduced_causes": [
+      "도구 정의"
+    ]
+  },
+  "passed": true,
+  "computed_at": "2026-12-10T14:23:13.304+00:00"
+}

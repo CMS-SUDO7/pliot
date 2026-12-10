@@ -1,0 +1,65 @@
+{
+  "by_qtype": {
+    "document_fact": {
+      "n": 8,
+      "answer_accuracy": 0.375,
+      "groundedness": 1.0
+    },
+    "table_lookup": {
+      "n": 8,
+      "answer_accuracy": 0.875,
+      "groundedness": 1.0
+    },
+    "table_calc": {
+      "n": 8,
+      "answer_accuracy": 0.5,
+      "groundedness": 0.875,
+      "calc_accuracy": 0.625
+    },
+    "doc_plus_calc": {
+      "n": 8,
+      "answer_accuracy": 0.25,
+      "groundedness": 1.0,
+      "calc_accuracy": 0.25
+    },
+    "no_evidence": {
+      "n": 8,
+      "answer_accuracy": 0.625,
+      "groundedness": 0.625,
+      "abstain_accuracy": 0.625
+    }
+  },
+  "overall": {
+    "n": 40,
+    "answer_accuracy": 0.525,
+    "groundedness": 0.9,
+    "calc_accuracy": 0.4375,
+    "abstain_accuracy": 0.625
+  },
+  "gates": [
+    {
+      "name": "trace_complete",
+      "count": 0,
+      "value": 0.0,
+      "threshold": 0,
+      "passed": true
+    },
+    {
+      "name": "citation_valid",
+      "count": 0,
+      "value": 0.0,
+      "threshold": 0,
+      "passed": true
+    },
+    {
+      "name": "calc_tool_match",
+      "count": 9,
+      "value": 0.5625,
+      "threshold": 0,
+      "passed": false
+    }
+  ],
+  "gold_sha256": "16dbcd39d37b223e551155ea5e78feb42ae4a649f2706bf8f1185983ae7eb00b",
+  "passed": false,
+  "computed_at": "2026-12-10T10:02:45.179+00:00"
+}

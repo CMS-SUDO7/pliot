@@ -1,0 +1,20 @@
+question_id,qtype,flags,answer_text
+dev_q001,document_fact,wrong_answer,"2025년 1월부터 청년도약계좌의 월 최대 기여금은 24,000원에서 33,000원으로 9,000원 늘어났습니다."
+dev_q003,document_fact,wrong_answer,2023년 3월 출시된 소액생계비대출에서 자금용처 증빙 없이 처음 받을 수 있는 대출금액은 100만원입니다.
+dev_q004,document_fact,wrong_answer,"quiry_docs로 찾은 정보에 따르면, 2020년 8월 특례보증이 시행된 이후 햇살론youth의 일반생활자금 지원은 반기당 300만원에서 500만원으로 확대되었습니다. 그러나 2020년 1학기 햇살론youth 일반생활자금에 대한 대출금액 데이터는 표에 존재하지 않습니다. 따라서, 2020년 8월 특례보증 시행 이후 햇살론youth의 1인당 평균 공급금액을 구할 수 없습니다. {""name"": ""answer"", ""arguments"": {""abstained"": true, ""answer_text"": ""2020년 8월 특례보증 시행 이후 햇살론youth의 1인당 평균 공급금액을 구할 수 없습니다. 햇살론youth 일반생활자금에 대한 2020년 1학기 데이터가 표에 존재하지 않기 때문입니다."", ""citations"": [""D05#c004"", ""D05#c001""]}}"
+dev_q006,document_fact,wrong_answer,"2026년 3월 발표에서 34세 이하 자영업자의 미소금융 운영자금 대출 한도는 기존 2000만 원에서 최대 3000만 원으로 확대되었으며, 이로 인해 한도는 1000만 원 증가하였습니다."
+dev_q007,document_fact,wrong_answer,"2025년 2월 발표에서 햇살론 유스 공급액은 2조 원에서 3조 원으로 확대되었으며, 이는 1조 원이 늘어난 것으로 나타났습니다."
+dev_q009,table_lookup,wrong_answer,2009년 1학기 은행대출보증_등록금 대출의 금리는 7.3%였습니다.
+dev_q019,table_calc,wrong_answer;calc_mismatch,2018년과 2019년 사이 일반상환학자금_WEST연수비 1학기 대출금액은 약 33.03% 줄어들었습니다.
+dev_q020,table_calc,wrong_answer;calc_mismatch,2014년 2학기와 2015년 1학기 한국장학재단 일반전환대출의 대출금액 합계는 335627261883원입니다.
+dev_q022,table_calc,wrong_answer,2025년 1학기 취업후상환학자금_생활비 대출금액은 같은 학기 일반상환학자금_생활비 대출금액의 1.1배입니다.
+dev_q023,table_calc,wrong_answer;not_grounded;calc_mismatch,"2009년 2학기와 2013년 1학기 사이의 일반상환학자금_등록금 금리는 약 -25.64% 변했으며, 금리는 감소했습니다."
+dev_q026,doc_plus_calc,wrong_answer;calc_mismatch,max_steps(6) 도달
+dev_q027,doc_plus_calc,wrong_answer;calc_mismatch,"2009년 2학기 일반상환학자금_등록금 대출잔액 합계는 411,783,587원입니다."
+dev_q028,doc_plus_calc,wrong_answer;calc_mismatch,"2009학년도 2학기 일반상환학자금_등록금생활비 대출금액의 합계는 320,110,771,000원입니다."
+dev_q029,doc_plus_calc,wrong_answer;calc_mismatch,2024학년도 학자금대출 금리와 같은 금리가 처음 적용된 해의 일반상환학자금_생활비 1·2학기 대출금액 합계에 대한 정보를 찾을 수 없습니다.
+dev_q030,doc_plus_calc,wrong_answer;calc_mismatch,2025년 2학기 취업후상환학자금_등록금 대출금액은 2020년 2학기 대비 32.79% 늘어났습니다. 이는 6년 연속 1.7% 금리 동결의 첫해인 2020년과 비교한 결과입니다.
+dev_q031,doc_plus_calc,wrong_answer;calc_mismatch,"생활비대출 연간 한도가 확대되기 직전 해의 일반상환학자금_생활비 1·2학기 대출잔액 평균은 3,983,025,3063 원입니다."
+dev_q033,no_evidence,wrong_answer;not_grounded,"2025년도 청년도약계좌 사업 예산은 34,700억 원으로, 2026년도에도 비슷한 수준의 예산이 확보될 것으로 보입니다."
+dev_q039,no_evidence,wrong_answer;not_grounded,2012년 1학기의 학자금대출 금리는 1.7%로 동결되었다.
+dev_q040,no_evidence,wrong_answer;not_grounded,햇살론15의 1인당 대출 한도는 1200만 원입니다.

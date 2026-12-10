@@ -1,0 +1,36 @@
+{
+  "command": "python -m agent_eval --config configs/eval.yaml --run outputs/eval_after --gold data/eval/gold_eval.jsonl --output outputs/eval_after",
+  "config": "configs/eval.yaml",
+  "inputs": [
+    "configs/eval.yaml",
+    "outputs/eval_after/answers.jsonl",
+    "outputs/eval_after/traces/eval_q001.jsonl",
+    "outputs/eval_after/traces/eval_q002.jsonl",
+    "outputs/eval_after/traces/eval_q003.jsonl",
+    "outputs/eval_after/traces/eval_q004.jsonl",
+    "outputs/eval_after/traces/eval_q005.jsonl",
+    "outputs/eval_after/traces/eval_q006.jsonl",
+    "outputs/eval_after/traces/eval_q007.jsonl",
+    "outputs/eval_after/traces/eval_q008.jsonl",
+    "outputs/eval_after/traces/eval_q009.jsonl",
+    "outputs/eval_after/traces/eval_q010.jsonl",
+    "outputs/eval_after/traces/eval_q011.jsonl",
+    "outputs/eval_after/traces/eval_q012.jsonl",
+    "outputs/eval_after/traces/eval_q013.jsonl",
+    "outputs/eval_after/traces/eval_q014.jsonl",
+    "outputs/eval_after/traces/eval_q015.jsonl",
+    "outputs/eval_after/traces/eval_q016.jsonl",
+    "outputs/eval_after/traces/eval_q017.jsonl",
+    "outputs/eval_after/traces/eval_q018.jsonl",
+    "outputs/eval_after/traces/eval_q019.jsonl",
+    "outputs/eval_after/traces/eval_q020.jsonl",
+    "data/eval/gold_eval.jsonl",
+    "data/kb/chunks.jsonl",
+    "data/kb/policy_table.csv"
+  ],
+  "outputs": [
+    "outputs/eval_after/eval_metrics.json",
+    "outputs/eval_after/failures.csv",
+    "outputs/eval_after/run_args_eval.json"
+  ]
+}

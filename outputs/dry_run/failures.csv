@@ -1,4 +1,2 @@
 question_id,qtype,flags,answer_text
-dry_run_q001,document_fact,wrong_answer,"2024학년도 1학기 학자금대출의 금리는 1.7%입니다. citations: [R0032, R0066, R0091, R0095, R0107, R0141, R0174]"
-dry_run_q002,table_lookup,not_grounded;citation_invalid,2015년 1학기 일반상환학자금_등록금의 금리는 2.9%입니다.
-dry_run_q004,doc_plus_calc,wrong_answer;not_grounded;calc_mismatch,2022년 일반상환학자금_생활비 대출금액은 2021년 같은 학기 대비 약 -3.23% 증가했습니다.
+dry_run_q004,doc_plus_calc,wrong_answer;calc_mismatch,"2023학년도 2학기 일반상환학자금_생활비 대출금액은 2022학년도 2학기 대비 1279900000원에서 165746700000원으로, 약 1279.5% 증가했습니다."
