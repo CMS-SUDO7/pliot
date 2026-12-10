@@ -1,0 +1,197 @@
+{
+ "prompt_sha256": "a85aa8ac4848720f848a385cc6bb512669ab9d5c33662e4b49adbb5b04bc3399",
+ "model": "qwen2.5:7b",
+ "model_version": "845dbda0ea48",
+ "request": {
+  "model": "qwen2.5:7b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "너는 서민·청년 금융 지원 정책 질문에 답하는 도우미다. 답은 반드시 도구로 찾은 근거에서만 만든다.\n\n도구\n- search_docs: 정책 문서에서 조건, 한도, 금리, 일정, 대상 같은 사실을 찾는다.\n- query_table: 학자금대출 잔액 표에서 상품, 연도, 학기별 대출금액·대출잔액·금리를 조회한다.\n- calculate: 합계, 평균, 차이, 배수, 증감률을 계산한다. 계산이 필요한 질문은 직접 암산하지 말고 반드시 calculate를 쓴다.\n- answer: 최종 답을 낸다. 답할 때는 반드시 answer 도구를 호출한다.\n\n답 형식\n- final_value는 질문이 요구한 단위(원, 억원, % 등)의 숫자만 적는다. 쉼표, 단위, 기호는 붙이지 않는다.\n- 날짜처럼 숫자가 아닌 답은 짧은 문자열로 적는다.\n- citations에는 답의 근거가 된 chunk_id(예 D01#c001)와 row_id(예 R0001)만 적는다. 도구 결과에 나온 ID만 쓴다.\n- answer_text에는 근거를 들어 한두 문장으로 답을 설명한다.\n\n근거가 없을 때\n- 도구로 찾은 자료에 질문에 맞는 답이 없으면 추측하지 말고 abstained를 true로, final_value를 null로, citations를 빈 목록으로 해서 answer를 호출한다.\n"
+   },
+   {
+    "role": "user",
+    "content": "학자금대출의 연체율은 몇 %인가?"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "id": "call_fkk3xt82",
+      "function": {
+       "index": 0,
+       "name": "search_docs",
+       "arguments": {
+        "query": "연체율"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_name": "search_docs",
+    "content": "{\"result\": [{\"chunk_id\": \"D10#c004\", \"score\": 0.0926, \"text\": \"[취약계층 소액채무 면제…햇살론뱅크 채무자 ‘최장 10년 분할상환’ 지원 | 2024-10-02]\\n먼저, 기초수급자, 중증장애인, 70세 이상 고령자에 대한 선제적 지원을 강화한다.\\n그동안 연체일수가 30일 이하 단기연체인 경우에는 금리 인하를 중심으로 지원해 왔으나, 상환능력이 낮은 취약층이 조속히 재기할 수 있도록 최대 15%까지 원금을 감면한다.\\n연체가 1년 이상 지난 기초수급자와 중증장애인에 대해서는 채무원금이 500만 원 이하의 소액인 경우에 유예기간(1년) 동안 채무부담이 개선되지 않을 경우 원금을 100% 감면해 취약층이 장기간 추심 등으로 인한 어려움을 겪지 않도록 지원한다.\\n또, 90일 이상 연체해 신용회복위원회의 채무조정을 이용 중인 청년이 1년 이상 성실상환 후 채무액을 일시 상환하는 경우 채무 감면 폭을 20%로 확대해 성실상환 인센티브를 강화한다.\\n신용회복위원회 채무조정을 이용 중인 미취업자가 취업지원제도 이수 후 취업에 성공하는 경우에는 이자율 또는 원금 감면율을 확대해 근로 의욕을 고취하고 취업 노력을 유도할 예정이다.\"}, {\"chunk_id\": \"D10#c006\", \"score\": 0.0706, \"text\": \"[취약계층 소액채무 면제…햇살론뱅크 채무자 ‘최장 10년 분할상환’ 지원 | 2024-10-02]\\n분할상환 중 상환의무가 도래한 일부 대출금을 연체하더라도 아직 상환의무가 도래하지 않은 잔여채무에 대해서까지 연체가산이자를 부과할 수 없게 되어 연체로 인한 채무자의 부담이 경감될 것으로 예상된다.\\n채무자에 대한 추심횟수를 7일 7회로 제한하며, 특정 시간이나 수단으로는 추심연락을 할 수 없도록 제한하고, 재난이나 사고 등의 경우에는 채권자와 채무자가 합의하는 경우 3개월 이내의 범위에서 추심을 유예할 수 있게 된다.\\n◆ 취업 등 자립·자활 기회 확충\\n금융위는 서민, 자영업자의 경제적 자립을 돕기 위해 서민금융통합지원센터 등을 통해 금융·고용·복지 등을 복합적으로 지원할 예정이다.\\n먼저, 취약계층에게는 복지·금융 안전망을 제공해 시급한 경제적 어려움에 대응할 수 있도록 한다.\\n보건복지부가 정책서민금융 거절자 등 취약계층 정보를 위기가구를 발굴하는 데 활용할 수 있도록 해 더욱 촘촘한 지원이 이루어지도록 한다.\"}, {\"chunk_id\": \"D10#c005\", \"score\": 0.0681, \"text\": \"[취약계층 소액채무 면제…햇살론뱅크 채무자 ‘최장 10년 분할상환’ 지원 | 2024-10-02]\\n신용회복위원회 채무조정을 이용 중인 미취업자가 취업지원제도 이수 후 취업에 성공하는 경우에는 이자율 또는 원금 감면율을 확대해 근로 의욕을 고취하고 취업 노력을 유도할 예정이다.\\n이와 함께, 폐업을 희망하는 자영업자가 조속히 채무를 정리할 수 있도록 돕는 주택연금 상품도 출시할 예정이다.\\n주택연금에 가입한 자영업자가 폐업을 준비하는 경우에는 연금 대출한도의 90% 내에서 기존 채무인 개인사업자 대출 등을 상환할 수 있도록 해 기존 사업의 조속한 정리가 이루어질 수 있도록 지원한다.\\n이 밖에도, 원활한 재기지원을 위한 채무조정 인프라도 마련한다.\\n이번 달부터 시행하는 개인채무자보호법을 통해 추심·연체이자·채무조정 등 연체 이후 전 과정에서의 채무자를 보호하는 규율체계를 확립하고, 금융회사의 자체 채무조정을 활성화해 채무자가 신속하게 재기할 수 있도록 지원한다.\"}, {\"chunk_id\": \"D09#c001\", \"score\": 0.0591, \"text\": \"[취약계층 긴급생계비 대출 27일 출시…100만원 한도 당일 지급 | 2023-03-21]\\n오는 27일부터 불법사금융 피해를 최소화하기 위해 취약계층을 위 소액생계비대출 상품을 신규로 출시한다.\\n지원 대상은 만 19세 이상 성인으로 신용평점 하위 20% 이하이면서 연소득 3500만 원 이하인 사람이다.\\n100만원 한도로 연체 이력을 따지지 않고 신청 당일 즉시 빌려준다.\\n금융위원회와 서민금융진흥원은 소액의 생계자금을 신청 당일 지원받을 수 있도록 서민금융진흥원이 직접 대출하는 소액생계비대출 상품을 출시한다고 21일 밝혔다.\\n소액생계비대출은 한정된 공급규모를 감안해 제도권 금융 및 기존 정책서민금융상품 이용이 어려운 사람들에게 우선 공급한다.\\n기존 정책서민금융상품 제한대상 중 연체자 및 소득증빙 확인이 어려운 사람 등을 포함해 지원하되, 조세체납자, 대출·보험사기·위변조 등 금융질서문란자는 제외한다.\\n자금은 생계비 용도로 제한해 자금 용처에 대한 증빙은 필요 없으나 대면상담을 통해 ‘자금용도 및 상환계획서’를 내야 한다.\"}], \"error\": null}"
+   }
+  ],
+  "stream": false,
+  "options": {
+   "temperature": 0,
+   "top_k": 1,
+   "seed": 42,
+   "num_ctx": 8192,
+   "num_predict": 512
+  },
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "search_docs",
+     "description": "정책 문서 청크를 검색한다. 문서에 적힌 조건, 한도, 금리, 일정, 대상 같은 사실을 찾을 때 쓴다.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "찾을 내용(한국어 검색어)"
+       },
+       "k": {
+        "type": "integer",
+        "description": "가져올 청크 수. 생략하면 설정값"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "query_table",
+     "description": "학자금대출 잔액 표(policy_table.csv)에서 조건에 맞는 행을 조회한다. filters는 {열 이름: 값} 또는 {열 이름: [값, ...]}이고 모든 조건을 만족하는 행만 돌려준다. 사용할 수 있는 열: row_id, base_ym, product, loan_year, loan_term, loan_amount_won, balance_won, rate_pct, loan_amount_eok",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "filters": {
+        "type": "object",
+        "description": "조건. 예 {\"product\": \"일반상환학자금_등록금\", \"loan_year\": 2015}"
+       },
+       "columns": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "돌려받을 열 이름 목록"
+       }
+      },
+      "required": [
+       "filters",
+       "columns"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calculate",
+     "description": "숫자 계산을 한다. op는 sum, mean, diff(첫째-둘째), ratio(첫째/둘째), pct_change((둘째-첫째)/첫째*100) 가운데 하나이다. values 순서가 결과를 바꾼다.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "op": {
+        "type": "string",
+        "enum": [
+         "sum",
+         "mean",
+         "diff",
+         "ratio",
+         "pct_change"
+        ]
+       },
+       "values": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "description": "계산할 숫자 목록"
+       }
+      },
+      "required": [
+       "op",
+       "values"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "answer",
+     "description": "최종 답을 낸다. 근거가 없으면 abstained를 true로 한다.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "final_value": {
+        "type": [
+         "number",
+         "string",
+         "null"
+        ],
+        "description": "질문이 요구한 단위의 숫자만(쉼표·단위 없이) 또는 짧은 문자열. 근거가 없으면 null"
+       },
+       "answer_text": {
+        "type": "string",
+        "description": "근거를 든 한두 문장 설명"
+       },
+       "citations": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "근거가 된 chunk_id와 row_id 목록"
+       },
+       "abstained": {
+        "type": "boolean",
+        "description": "근거가 없어 답을 보류하면 true"
+       }
+      },
+      "required": [
+       "final_value",
+       "answer_text",
+       "citations",
+       "abstained"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "message": {
+   "role": "assistant",
+   "content": "연체율에 대한 명확한 정보를 찾을 수 없습니다. 따라서 답변을 보류합니다.\n\n",
+   "tool_calls": [
+    {
+     "id": "call_9muiwvhc",
+     "function": {
+      "index": 0,
+      "name": "answer",
+      "arguments": {
+       "final_value": null,
+       "answer_text": "연체율에 대한 정보를 찾을 수 없습니다.",
+       "citations": [],
+       "abstained": true
+      }
+     }
+    }
+   ]
+  },
+  "done_reason": "stop",
+  "eval_count": 70,
+  "prompt_eval_count": 2713
+ }
+}

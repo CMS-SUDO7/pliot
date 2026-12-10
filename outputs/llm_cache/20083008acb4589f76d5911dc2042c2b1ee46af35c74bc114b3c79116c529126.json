@@ -1,0 +1,36 @@
+{
+ "prompt_sha256": "20083008acb4589f76d5911dc2042c2b1ee46af35c74bc114b3c79116c529126",
+ "model": "qwen2.5:7b",
+ "model_version": "845dbda0ea48",
+ "request": {
+  "model": "qwen2.5:7b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "너는 서민·청년 금융 지원 정책 질문에 답하는 도우미다. 검색이나 도구 없이 알고 있는 지식만으로 답한다.\n\n다음 키를 가진 JSON 객체 하나만 출력한다.\n- final_value: 질문이 요구한 단위(원, 억원, % 등)의 숫자만. 쉼표, 단위, 기호는 붙이지 않는다. 날짜처럼 숫자가 아닌 답은 짧은 문자열. 모르면 null\n- answer_text: 한두 문장 설명\n- abstained: 답을 모르거나 확신할 수 없으면 true, 아니면 false\n"
+   },
+   {
+    "role": "user",
+    "content": "2024년 10월 발표된 방안에서 햇살론뱅크 이용자에게 지원하는 분할상환 기간은 최장 몇 년인가?"
+   }
+  ],
+  "stream": false,
+  "options": {
+   "temperature": 0,
+   "top_k": 1,
+   "seed": 42,
+   "num_ctx": 8192,
+   "num_predict": 512
+  },
+  "format": "json"
+ },
+ "response": {
+  "message": {
+   "role": "assistant",
+   "content": "{\n  \"final_value\": 7,\n  \"answer_text\": \"2024년 10월 발표된 방안에 따르면, 햇살론뱅크 이용자에게는 최장 7년의 분할상환 기간이 지원됩니다.\",\n  \"abstained\": false\n}"
+  },
+  "done_reason": "stop",
+  "eval_count": 69,
+  "prompt_eval_count": 197
+ }
+}

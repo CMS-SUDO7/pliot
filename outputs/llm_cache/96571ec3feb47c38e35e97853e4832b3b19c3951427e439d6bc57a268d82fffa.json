@@ -1,0 +1,179 @@
+{
+ "prompt_sha256": "96571ec3feb47c38e35e97853e4832b3b19c3951427e439d6bc57a268d82fffa",
+ "model": "qwen2.5:7b",
+ "model_version": "845dbda0ea48",
+ "request": {
+  "model": "qwen2.5:7b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "너는 서민·청년 금융 지원 정책 질문에 답하는 도우미다. 답은 반드시 도구로 찾은 근거에서만 만든다.\n\n도구\n- search_docs: 정책 문서에서 조건, 한도, 금리, 일정, 대상 같은 사실을 찾는다.\n- query_table: 학자금대출 잔액 표에서 상품, 연도, 학기별 대출금액·대출잔액·금리를 조회한다.\n- calculate: 합계, 평균, 차이, 배수, 증감률을 계산한다. 계산이 필요한 질문은 직접 암산하지 말고 반드시 calculate를 쓴다.\n- answer: 최종 답을 낸다. 답할 때는 반드시 answer 도구를 호출한다.\n\n답 형식\n- final_value는 질문이 요구한 단위(원, 억원, % 등)의 숫자만 적는다. 쉼표, 단위, 기호는 붙이지 않는다.\n- 날짜처럼 숫자가 아닌 답은 짧은 문자열로 적는다.\n- citations에는 답의 근거가 된 chunk_id(예 D01#c001)와 row_id(예 R0001)만 적는다. 도구 결과에 나온 ID만 쓴다.\n- answer_text에는 근거를 들어 한두 문장으로 답을 설명한다.\n\n근거가 없을 때\n- 도구로 찾은 자료에 질문에 맞는 답이 없으면 추측하지 말고 abstained를 true로, final_value를 null로, citations를 빈 목록으로 해서 answer를 호출한다.\n"
+   },
+   {
+    "role": "user",
+    "content": "2026학년도 2학기 학자금대출 금리는 몇 %인가?"
+   }
+  ],
+  "stream": false,
+  "options": {
+   "temperature": 0,
+   "top_k": 1,
+   "seed": 42,
+   "num_ctx": 8192,
+   "num_predict": 512
+  },
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "search_docs",
+     "description": "정책 문서 청크를 검색한다. 문서에 적힌 조건, 한도, 금리, 일정, 대상 같은 사실을 찾을 때 쓴다.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "찾을 내용(한국어 검색어)"
+       },
+       "k": {
+        "type": "integer",
+        "description": "가져올 청크 수. 생략하면 설정값"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "query_table",
+     "description": "학자금대출 잔액 표(policy_table.csv)에서 조건에 맞는 행을 조회한다. filters는 {열 이름: 값} 또는 {열 이름: [값, ...]}이고 모든 조건을 만족하는 행만 돌려준다. 사용할 수 있는 열: row_id, base_ym, product, loan_year, loan_term, loan_amount_won, balance_won, rate_pct, loan_amount_eok",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "filters": {
+        "type": "object",
+        "description": "조건. 예 {\"product\": \"일반상환학자금_등록금\", \"loan_year\": 2015}"
+       },
+       "columns": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "돌려받을 열 이름 목록"
+       }
+      },
+      "required": [
+       "filters",
+       "columns"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calculate",
+     "description": "숫자 계산을 한다. op는 sum, mean, diff(첫째-둘째), ratio(첫째/둘째), pct_change((둘째-첫째)/첫째*100) 가운데 하나이다. values 순서가 결과를 바꾼다.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "op": {
+        "type": "string",
+        "enum": [
+         "sum",
+         "mean",
+         "diff",
+         "ratio",
+         "pct_change"
+        ]
+       },
+       "values": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "description": "계산할 숫자 목록"
+       }
+      },
+      "required": [
+       "op",
+       "values"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "answer",
+     "description": "최종 답을 낸다. 근거가 없으면 abstained를 true로 한다.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "final_value": {
+        "type": [
+         "number",
+         "string",
+         "null"
+        ],
+        "description": "질문이 요구한 단위의 숫자만(쉼표·단위 없이) 또는 짧은 문자열. 근거가 없으면 null"
+       },
+       "answer_text": {
+        "type": "string",
+        "description": "근거를 든 한두 문장 설명"
+       },
+       "citations": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "근거가 된 chunk_id와 row_id 목록"
+       },
+       "abstained": {
+        "type": "boolean",
+        "description": "근거가 없어 답을 보류하면 true"
+       }
+      },
+      "required": [
+       "final_value",
+       "answer_text",
+       "citations",
+       "abstained"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "message": {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_3u8zyfxh",
+     "function": {
+      "index": 0,
+      "name": "query_table",
+      "arguments": {
+       "columns": [
+        "rate_pct"
+       ],
+       "filters": {
+        "loan_term": "2학기",
+        "loan_year": 2026
+       }
+      }
+     }
+    }
+   ]
+  },
+  "done_reason": "stop",
+  "eval_count": 44,
+  "prompt_eval_count": 1079
+ }
+}

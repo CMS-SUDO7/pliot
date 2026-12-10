@@ -1,0 +1,182 @@
+{
+ "prompt_sha256": "2a69a129e519c202d7748b118ec5baa16d5fa4e1d9833211a4ce2106659db831",
+ "model": "qwen2.5:7b",
+ "model_version": "845dbda0ea48",
+ "request": {
+  "model": "qwen2.5:7b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "너는 서민·청년 금융 지원 정책 질문에 답하는 도우미다. 답은 반드시 도구로 찾은 근거에서만 만든다.\n\n도구\n- search_docs: 정책 문서에서 조건, 한도, 금리, 일정, 대상 같은 사실을 찾는다.\n- query_table: 학자금대출 잔액 표에서 상품, 연도, 학기별 대출금액·대출잔액·금리를 조회한다.\n- calculate: 합계, 평균, 차이, 배수, 증감률을 계산한다. 계산이 필요한 질문은 직접 암산하지 말고 반드시 calculate를 쓴다.\n- answer: 최종 답을 낸다. 답할 때는 반드시 answer 도구를 호출한다.\n\n답 형식\n- final_value는 질문이 요구한 단위(원, 억원, % 등)의 숫자만 적는다. 쉼표, 단위, 기호는 붙이지 않는다.\n- 날짜처럼 숫자가 아닌 답은 짧은 문자열로 적는다.\n- citations에는 답의 근거가 된 chunk_id(예 D01#c001)와 row_id(예 R0001)만 적는다. 도구 결과에 나온 ID만 쓴다.\n- answer_text에는 근거를 들어 한두 문장으로 답을 설명한다.\n\n근거가 없을 때\n- 도구로 찾은 자료에 질문에 맞는 답이 없으면 추측하지 말고 abstained를 true로, final_value를 null로, citations를 빈 목록으로 해서 answer를 호출한다.\n"
+   },
+   {
+    "role": "user",
+    "content": "2026학년도 1학기 학자금대출 신청은 언제까지 할 수 있는가?"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "id": "call_ypwkayrx",
+      "function": {
+       "index": 0,
+       "name": "search_docs",
+       "arguments": {
+        "query": "2026학년도 1학기 학자금대출 신청 마감"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_name": "search_docs",
+    "content": "{\"result\": [{\"chunk_id\": \"D03#c002\", \"score\": 0.321, \"text\": \"[2026학년도 1학기 학자금대출 1월 5일부터 신청하세요! | 2026-01-04]\\n교육부(장관 최교진)와 한국장학재단(이사장 배병일)은 1월 5일(월)부터 2026학년도 1학기 학자금대출 신청·접수를 받는다.\\n2026학년도 1학기 학자금대출은 학생 본인이 한국장학재단의 누리집(www.kosaf.go.kr) 또는 이동통신 앱을 통해 신청할 수 있으며, 신청 기간은 등록금 대출과 생활비 대출(학기당 200만 원, 연간 400만 원) 모두 5월 20일(수)까지이다. 학자금대출 신청 시에는 심사 기간(약 8주)을 고려해 미리 신청해야 등록금 납부 기간 등 필요한 때에 적절하게 이용할 수 있다.\\n교육부는 경제적으로 취약한 청년들의 학자금 마련 및 상환 부담을 낮추기 위해 2026학년도 1학기에도 학자금대출 금리를 1.7%로 동결한다. 등록금 대출은 2025년도와 동일하게 소요액 전액(단, 대출제도 및 학제에 따라 개인 총 한도 있음)이 가능하며, 생활비는 200만 원까지 대출이 가능하다.\"}, {\"chunk_id\": \"D03#c001\", \"score\": 0.304, \"text\": \"[2026학년도 1학기 학자금대출 1월 5일부터 신청하세요! | 2026-01-04]\\n광부\\n보도자료\\n배포\\n2026. 1. 2.(금) 15:00\\n보도시점\\n(인터넷) 2026. 1. 4.(일) 9:00\\n(지 면) 2026. 1. 5.(월) 조간\\n2026학년도 1학기 학자금대출\\n1월 5일부터 신청하세요!\\n- 학자금대출 금리는 6년 연속 1.7% 저금리 동결\\n- 취업 후 상환 등록금 대출은 전체 대학(원)생으로 지원대상 전면 확대\\n- 1월 5일(월)부터 신청‧접수 실시, 5월 20일(수)까지 신청 가능\\n【국정과제(89-4)】 청년 교육·복지 등 기본생활 지원 확대 관련\\n교육부(장관 최교진)와 한국장학재단(이사장 배병일)은 1월 5일(월)부터 2026학년도 1학기 학자금대출 신청·접수를 받는다.\"}, {\"chunk_id\": \"D03#c005\", \"score\": 0.2509, \"text\": \"[2026학년도 1학기 학자금대출 1월 5일부터 신청하세요! | 2026-01-04]\\n【붙임】1.\\n붙임 1\\n2026학년도 1학기 학자금대출 신청 홍보 포스터\\n붙임 2\\n학자금대출 제도 비교 ※ ’26학년도 1학기 기준\\n구분\\n취업 후 상환 학자금대출\\n일반 상환 학자금대출\\n신청\\n대상\\n대상\\nㆍ교육부 또는 재단과 협약을 체결한 국내 고등교육기관 학부생, 전문기술석사 및 대학원생(학점인정 교육기관, 외국대학 제외)\\nㆍ국내 고등교육기관 학부생, 전문기술석사 및 대학원생, 학점인정 교육기관 학습자 (외국대학 제외)\\n연령\\n학부\\nㆍ만 35세 이하\\n(선취업 후진학자 등은 만 45세까지)\\n공통\\nㆍ만 55세 이하\\n(만 55세 이전 입학자는 만 59세까지)\\n대학원\\nㆍ만 40세 이하\\n성적\\n기준\\n학부\\nㆍ신입생 : 제한 없음\\nㆍ재학생 : 직전학기 이수학점 12학점(또는 소속대학 최소 이수학점) 이상\\n※ 장애인은 적용 예외\\n※ 졸업학년 학부생 이수학점 기준 적용 제외\\n학부\\nㆍ신입생 : 제한 없음\"}, {\"chunk_id\": \"D03#c004\", \"score\": 0.2432, \"text\": \"[2026학년도 1학기 학자금대출 1월 5일부터 신청하세요! | 2026-01-04]\\n※ 국정과제(89-4) 청년 교육·복지 등 기본생활 지원 확대 관련\\n< 취업 후 상환 학자금대출 지원대상 확대(안) >\\n구분\\n학부생\\n대학원생\\n’25-2학기\\n’26-1학기~\\n’25-2학기\\n’26-1학기~\\n등록금(전면확대)\\n9구간 이하\\n10구간 이하\\n4구간 이하\\n10구간 이하\\n생활비(선별개선)\\n8구간 이하*\\n8구간 이하*\\n4구간 이하\\n6구간 이하\\n* 9구간 중 긴급생계곤란자 지원 유지(긴급생계곤란자 유형 변동 없음)\\n최교진 교육부 장관은 “이번에 반영된 대출금리 유지와 취업 후 상환 학자금대출 신청 대상 확대 조치는 청년들이 학업에 집중할 수 있도록 지원하고, 사회 진입 초기의 경제적 부담을 완화하는 데 기여할 것이라고 기대된다.”라며, “대출을 희망하는 학생들은 신청 기간 내에 꼭 신청해 혜택을 받기 바라며, 앞으로도 청년들이 도움이 된다고 체감할 수 있는 학자금 지원 방안 마련을 위해 노력하겠다.”라고 밝혔다.\\n【붙임】1.\\n붙임 1\\n2026학년도 1학기 학자금대출 신청 홍보 포스터\"}], \"error\": null}"
+   }
+  ],
+  "stream": false,
+  "options": {
+   "temperature": 0,
+   "top_k": 1,
+   "seed": 42,
+   "num_ctx": 8192,
+   "num_predict": 512
+  },
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "search_docs",
+     "description": "정책 문서 청크를 검색한다. 문서에 적힌 조건, 한도, 금리, 일정, 대상 같은 사실을 찾을 때 쓴다.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "찾을 내용(한국어 검색어)"
+       },
+       "k": {
+        "type": "integer",
+        "description": "가져올 청크 수. 생략하면 설정값"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "query_table",
+     "description": "학자금대출 잔액 표(policy_table.csv)에서 조건에 맞는 행을 조회한다. filters는 {열 이름: 값} 또는 {열 이름: [값, ...]}이고 모든 조건을 만족하는 행만 돌려준다. 사용할 수 있는 열: row_id, base_ym, product, loan_year, loan_term, loan_amount_won, balance_won, rate_pct, loan_amount_eok",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "filters": {
+        "type": "object",
+        "description": "조건. 예 {\"product\": \"일반상환학자금_등록금\", \"loan_year\": 2015}"
+       },
+       "columns": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "돌려받을 열 이름 목록"
+       }
+      },
+      "required": [
+       "filters",
+       "columns"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calculate",
+     "description": "숫자 계산을 한다. op는 sum, mean, diff(첫째-둘째), ratio(첫째/둘째), pct_change((둘째-첫째)/첫째*100) 가운데 하나이다. values 순서가 결과를 바꾼다.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "op": {
+        "type": "string",
+        "enum": [
+         "sum",
+         "mean",
+         "diff",
+         "ratio",
+         "pct_change"
+        ]
+       },
+       "values": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "description": "계산할 숫자 목록"
+       }
+      },
+      "required": [
+       "op",
+       "values"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "answer",
+     "description": "최종 답을 낸다. 근거가 없으면 abstained를 true로 한다.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "final_value": {
+        "type": [
+         "number",
+         "string",
+         "null"
+        ],
+        "description": "질문이 요구한 단위의 숫자만(쉼표·단위 없이) 또는 짧은 문자열. 근거가 없으면 null"
+       },
+       "answer_text": {
+        "type": "string",
+        "description": "근거를 든 한두 문장 설명"
+       },
+       "citations": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "근거가 된 chunk_id와 row_id 목록"
+       },
+       "abstained": {
+        "type": "boolean",
+        "description": "근거가 없어 답을 보류하면 true"
+       }
+      },
+      "required": [
+       "final_value",
+       "answer_text",
+       "citations",
+       "abstained"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "message": {
+   "role": "assistant",
+   "content": "2026학년도 1학기 학자금대출 신청은 1월 5일부터 가능하며, 5월 20일까지 신청이 가능합니다.\n\ncilations: [\"D03#c002\", \"D03#c001\", \"D03#c005\", \"D03#c004\"]\nanswer_text: 2026학년도 1학기 학자금대출 신청은 1월 5일부터 시작되며, 5월 20일까지 신청이 가능합니다. 이는 여러 문서에서 확인할 수 있습니다."
+  },
+  "done_reason": "stop",
+  "eval_count": 141,
+  "prompt_eval_count": 2795
+ }
+}

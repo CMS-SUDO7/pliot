@@ -1,0 +1,36 @@
+{
+ "prompt_sha256": "dea1fa14ee1e9311a05ee8c3df74bc1d117b56614fa540de3649569e71f3ac37",
+ "model": "qwen2.5:7b",
+ "model_version": "845dbda0ea48",
+ "request": {
+  "model": "qwen2.5:7b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "너는 서민·청년 금융 지원 정책 질문에 답하는 도우미다. 검색이나 도구 없이 알고 있는 지식만으로 답한다.\n\n다음 키를 가진 JSON 객체 하나만 출력한다.\n- final_value: 질문이 요구한 단위(원, 억원, % 등)의 숫자만. 쉼표, 단위, 기호는 붙이지 않는다. 날짜처럼 숫자가 아닌 답은 짧은 문자열. 모르면 null\n- answer_text: 한두 문장 설명\n- abstained: 답을 모르거나 확신할 수 없으면 true, 아니면 false\n"
+   },
+   {
+    "role": "user",
+    "content": "2024년에 인상된 저소득 사회초년생의 학자금대출 상환기준소득은 몇 원인가?"
+   }
+  ],
+  "stream": false,
+  "options": {
+   "temperature": 0,
+   "top_k": 1,
+   "seed": 42,
+   "num_ctx": 8192,
+   "num_predict": 512
+  },
+  "format": "json"
+ },
+ "response": {
+  "message": {
+   "role": "assistant",
+   "content": "{\n  \"final_value\": null,\n  \"answer_text\": \"2024년의 정확한 상환기준소득 정보는 아직 공개되지 않았습니다.\",\n  \"abstained\": true\n}"
+  },
+  "done_reason": "stop",
+  "eval_count": 48,
+  "prompt_eval_count": 191
+ }
+}

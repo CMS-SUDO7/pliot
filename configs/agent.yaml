@@ -7,3 +7,23 @@ search:
 
 # 에이전트 루프
 max_steps: 6      # 질문 하나에 허용하는 모델 호출 횟수 상한
+
+# 모델 호출 (agent/llm.py 한 모듈만 거친다)
+model:
+  host: http://localhost:11434
+  name: qwen2.5:7b
+  timeout_s: 600
+  # 결정적 생성 설정: 같은 요청이면 같은 응답이 나오도록 고정
+  options:
+    temperature: 0
+    top_k: 1
+    seed: 42
+    num_ctx: 8192
+    num_predict: 512   # 응답 길이 상한 (끝없이 생성하는 경우 차단)
+
+cache_dir: outputs/llm_cache
+
+# 프롬프트 파일과 버전 (prompt_version 은 실행 기록에 남는다)
+prompts:
+  agent: {version: agent-v1, path: prompts/agent_v1.md}
+  baseline: {version: baseline-v1, path: prompts/baseline_v1.md}

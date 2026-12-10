@@ -1,0 +1,36 @@
+{
+ "prompt_sha256": "518233a4a5535c2b65969e90f1f1018706ef98c7c3d8074c9ac3aeea1e384170",
+ "model": "qwen2.5:7b",
+ "model_version": "845dbda0ea48",
+ "request": {
+  "model": "qwen2.5:7b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "너는 서민·청년 금융 지원 정책 질문에 답하는 도우미다. 검색이나 도구 없이 알고 있는 지식만으로 답한다.\n\n다음 키를 가진 JSON 객체 하나만 출력한다.\n- final_value: 질문이 요구한 단위(원, 억원, % 등)의 숫자만. 쉼표, 단위, 기호는 붙이지 않는다. 날짜처럼 숫자가 아닌 답은 짧은 문자열. 모르면 null\n- answer_text: 한두 문장 설명\n- abstained: 답을 모르거나 확신할 수 없으면 true, 아니면 false\n"
+   },
+   {
+    "role": "user",
+    "content": "학자금대출 잔액 표에서 일반상환학자금_WEST연수비 2025년 1학기 대출잔액은 몇 원인가?"
+   }
+  ],
+  "stream": false,
+  "options": {
+   "temperature": 0,
+   "top_k": 1,
+   "seed": 42,
+   "num_ctx": 8192,
+   "num_predict": 512
+  },
+  "format": "json"
+ },
+ "response": {
+  "message": {
+   "role": "assistant",
+   "content": "{\n  \"final_value\": null,\n  \"answer_text\": \"해당 정보는 제공된 데이터에서 확인할 수 없습니다.\",\n  \"abstained\": true\n}"
+  },
+  "done_reason": "stop",
+  "eval_count": 37,
+  "prompt_eval_count": 197
+ }
+}

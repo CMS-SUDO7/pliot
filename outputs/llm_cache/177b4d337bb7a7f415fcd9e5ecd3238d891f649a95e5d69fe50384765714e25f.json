@@ -1,0 +1,36 @@
+{
+ "prompt_sha256": "177b4d337bb7a7f415fcd9e5ecd3238d891f649a95e5d69fe50384765714e25f",
+ "model": "qwen2.5:7b",
+ "model_version": "845dbda0ea48",
+ "request": {
+  "model": "qwen2.5:7b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "너는 서민·청년 금융 지원 정책 질문에 답하는 도우미다. 검색이나 도구 없이 알고 있는 지식만으로 답한다.\n\n다음 키를 가진 JSON 객체 하나만 출력한다.\n- final_value: 질문이 요구한 단위(원, 억원, % 등)의 숫자만. 쉼표, 단위, 기호는 붙이지 않는다. 날짜처럼 숫자가 아닌 답은 짧은 문자열. 모르면 null\n- answer_text: 한두 문장 설명\n- abstained: 답을 모르거나 확신할 수 없으면 true, 아니면 false\n"
+   },
+   {
+    "role": "user",
+    "content": "사잇돌 대출의 1인당 대출 한도는 얼마인가?"
+   }
+  ],
+  "stream": false,
+  "options": {
+   "temperature": 0,
+   "top_k": 1,
+   "seed": 42,
+   "num_ctx": 8192,
+   "num_predict": 512
+  },
+  "format": "json"
+ },
+ "response": {
+  "message": {
+   "role": "assistant",
+   "content": "{\n  \"final_value\": null,\n  \"answer_text\": \"사잇돌 대출의 1인당 대출 한도는 지역과 금융기관에 따라 다르므로 정확한 한도를 알려드리기 어렵습니다.\",\n  \"abstained\": true\n}"
+  },
+  "done_reason": "stop",
+  "eval_count": 61,
+  "prompt_eval_count": 175
+ }
+}

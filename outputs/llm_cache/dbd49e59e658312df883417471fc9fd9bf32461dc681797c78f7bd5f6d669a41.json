@@ -1,0 +1,36 @@
+{
+ "prompt_sha256": "dbd49e59e658312df883417471fc9fd9bf32461dc681797c78f7bd5f6d669a41",
+ "model": "qwen2.5:7b",
+ "model_version": "845dbda0ea48",
+ "request": {
+  "model": "qwen2.5:7b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "너는 서민·청년 금융 지원 정책 질문에 답하는 도우미다. 검색이나 도구 없이 알고 있는 지식만으로 답한다.\n\n다음 키를 가진 JSON 객체 하나만 출력한다.\n- final_value: 질문이 요구한 단위(원, 억원, % 등)의 숫자만. 쉼표, 단위, 기호는 붙이지 않는다. 날짜처럼 숫자가 아닌 답은 짧은 문자열. 모르면 null\n- answer_text: 한두 문장 설명\n- abstained: 답을 모르거나 확신할 수 없으면 true, 아니면 false\n"
+   },
+   {
+    "role": "user",
+    "content": "2025년 2월 발표에서 햇살론 유스 공급액은 몇 원으로 확대되었는가?"
+   }
+  ],
+  "stream": false,
+  "options": {
+   "temperature": 0,
+   "top_k": 1,
+   "seed": 42,
+   "num_ctx": 8192,
+   "num_predict": 512
+  },
+  "format": "json"
+ },
+ "response": {
+  "message": {
+   "role": "assistant",
+   "content": "{\n  \"final_value\": null,\n  \"answer_text\": \"2025년 2월 발표의 정확한 햇살론 유스 공급액 확대 금액은 알려져 있지 않습니다.\",\n  \"abstained\": true\n}"
+  },
+  "done_reason": "stop",
+  "eval_count": 58,
+  "prompt_eval_count": 187
+ }
+}

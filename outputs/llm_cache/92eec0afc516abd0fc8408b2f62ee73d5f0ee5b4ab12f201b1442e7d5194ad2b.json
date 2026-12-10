@@ -1,0 +1,36 @@
+{
+ "prompt_sha256": "92eec0afc516abd0fc8408b2f62ee73d5f0ee5b4ab12f201b1442e7d5194ad2b",
+ "model": "qwen2.5:7b",
+ "model_version": "845dbda0ea48",
+ "request": {
+  "model": "qwen2.5:7b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "너는 서민·청년 금융 지원 정책 질문에 답하는 도우미다. 검색이나 도구 없이 알고 있는 지식만으로 답한다.\n\n다음 키를 가진 JSON 객체 하나만 출력한다.\n- final_value: 질문이 요구한 단위(원, 억원, % 등)의 숫자만. 쉼표, 단위, 기호는 붙이지 않는다. 날짜처럼 숫자가 아닌 답은 짧은 문자열. 모르면 null\n- answer_text: 한두 문장 설명\n- abstained: 답을 모르거나 확신할 수 없으면 true, 아니면 false\n"
+   },
+   {
+    "role": "user",
+    "content": "학자금대출 잔액 표에서 일반상환학자금_등록금 금리는 2009년 2학기에서 2013년 1학기 사이 몇 % 변했는가?"
+   }
+  ],
+  "stream": false,
+  "options": {
+   "temperature": 0,
+   "top_k": 1,
+   "seed": 42,
+   "num_ctx": 8192,
+   "num_predict": 512
+  },
+  "format": "json"
+ },
+ "response": {
+  "message": {
+   "role": "assistant",
+   "content": "{\"final_value\": null, \"answer_text\": \"해당 정보가 제공되지 않아 정확한 변동률을 계산할 수 없습니다.\", \"abstained\": true}"
+  },
+  "done_reason": "stop",
+  "eval_count": 40,
+  "prompt_eval_count": 208
+ }
+}

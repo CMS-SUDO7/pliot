@@ -1,0 +1,18 @@
+{
+  "command": "python -m agent.run --config configs/agent.yaml --questions data/eval/questions_dry_run.jsonl --output outputs/dry_run_baseline --mode baseline",
+  "config": "configs/agent.yaml",
+  "inputs": [
+    "configs/agent.yaml",
+    "data/eval/questions_dry_run.jsonl",
+    "prompts/baseline_v1.md"
+  ],
+  "outputs": [
+    "outputs/dry_run_baseline/answers.jsonl",
+    "outputs/dry_run_baseline/traces/dry_run_q001.jsonl",
+    "outputs/dry_run_baseline/traces/dry_run_q002.jsonl",
+    "outputs/dry_run_baseline/traces/dry_run_q003.jsonl",
+    "outputs/dry_run_baseline/traces/dry_run_q004.jsonl",
+    "outputs/dry_run_baseline/traces/dry_run_q005.jsonl",
+    "outputs/dry_run_baseline/run_args_agent.json"
+  ]
+}

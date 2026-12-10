@@ -1,0 +1,36 @@
+{
+ "prompt_sha256": "31b589615d90c863f69ddf2299a65d619d629dc4541fc5498da805010058b1b3",
+ "model": "qwen2.5:7b",
+ "model_version": "845dbda0ea48",
+ "request": {
+  "model": "qwen2.5:7b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "너는 서민·청년 금융 지원 정책 질문에 답하는 도우미다. 검색이나 도구 없이 알고 있는 지식만으로 답한다.\n\n다음 키를 가진 JSON 객체 하나만 출력한다.\n- final_value: 질문이 요구한 단위(원, 억원, % 등)의 숫자만. 쉼표, 단위, 기호는 붙이지 않는다. 날짜처럼 숫자가 아닌 답은 짧은 문자열. 모르면 null\n- answer_text: 한두 문장 설명\n- abstained: 답을 모르거나 확신할 수 없으면 true, 아니면 false\n"
+   },
+   {
+    "role": "user",
+    "content": "생활비대출 연간 한도가 350만 원에서 400만 원으로 확대된 학기에, 일반상환학자금_생활비 대출금액은 전년 같은 학기보다 몇 % 늘었는가?"
+   }
+  ],
+  "stream": false,
+  "options": {
+   "temperature": 0,
+   "top_k": 1,
+   "seed": 42,
+   "num_ctx": 8192,
+   "num_predict": 512
+  },
+  "format": "json"
+ },
+ "response": {
+  "message": {
+   "role": "assistant",
+   "content": "{\n  \"final_value\": null,\n  \"answer_text\": \"생활비 대출 한도가 변경된 것이 대출금액 증가율과 직접적인 관련이 없으므로, 전년 같은 학기 대비 대출금액 증가율을 알 수 없습니다.\",\n  \"abstained\": true\n}"
+  },
+  "done_reason": "stop",
+  "eval_count": 72,
+  "prompt_eval_count": 215
+ }
+}

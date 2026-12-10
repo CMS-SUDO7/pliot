@@ -1,0 +1,37 @@
+{
+  "command": "python -m agent.run --config configs/agent.yaml --questions data/eval/questions_eval.jsonl --output outputs/eval_before",
+  "config": "configs/agent.yaml",
+  "inputs": [
+    "configs/agent.yaml",
+    "data/eval/questions_eval.jsonl",
+    "prompts/agent_v1.md",
+    "data/kb/chunks.jsonl",
+    "data/kb/index/tfidf.joblib",
+    "data/kb/policy_table.csv",
+    "data/kb/table_schema.json"
+  ],
+  "outputs": [
+    "outputs/eval_before/answers.jsonl",
+    "outputs/eval_before/traces/eval_q001.jsonl",
+    "outputs/eval_before/traces/eval_q002.jsonl",
+    "outputs/eval_before/traces/eval_q003.jsonl",
+    "outputs/eval_before/traces/eval_q004.jsonl",
+    "outputs/eval_before/traces/eval_q005.jsonl",
+    "outputs/eval_before/traces/eval_q006.jsonl",
+    "outputs/eval_before/traces/eval_q007.jsonl",
+    "outputs/eval_before/traces/eval_q008.jsonl",
+    "outputs/eval_before/traces/eval_q009.jsonl",
+    "outputs/eval_before/traces/eval_q010.jsonl",
+    "outputs/eval_before/traces/eval_q011.jsonl",
+    "outputs/eval_before/traces/eval_q012.jsonl",
+    "outputs/eval_before/traces/eval_q013.jsonl",
+    "outputs/eval_before/traces/eval_q014.jsonl",
+    "outputs/eval_before/traces/eval_q015.jsonl",
+    "outputs/eval_before/traces/eval_q016.jsonl",
+    "outputs/eval_before/traces/eval_q017.jsonl",
+    "outputs/eval_before/traces/eval_q018.jsonl",
+    "outputs/eval_before/traces/eval_q019.jsonl",
+    "outputs/eval_before/traces/eval_q020.jsonl",
+    "outputs/eval_before/run_args_agent.json"
+  ]
+}

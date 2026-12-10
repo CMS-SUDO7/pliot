@@ -1,0 +1,5 @@
+{"question_id": "dry_run_q001", "final_value": null, "answer_text": "2024학년도 1학기 학자금대출의 금리는 1.7%입니다.\n\ncitations: [R0032, R0066, R0091, R0095, R0107, R0141, R0174]", "citations": [], "abstained": true}
+{"question_id": "dry_run_q002", "final_value": 2.9, "answer_text": "2015년 1학기 일반상환학자금_등록금의 금리는 2.9%입니다.", "citations": ["D01#c001", "R0014"], "abstained": false}
+{"question_id": "dry_run_q003", "final_value": 384557415813, "answer_text": "2025년 1학기와 2학기 취업후상환학자금_등록금의 대출금액 합계는 384557415813원입니다.", "citations": ["R0143", "R0144"], "abstained": false}
+{"question_id": "dry_run_q004", "final_value": -3.23, "answer_text": "2022년 일반상환학자금_생활비 대출금액은 2021년 같은 학기 대비 약 -3.23% 증가했습니다.", "citations": ["R0062", "R0060"], "abstained": false}
+{"question_id": "dry_run_q005", "final_value": null, "answer_text": "2026학년도 2학기의 학자금 대출 금리에 대한 정보가 제공된 데이터에서 찾을 수 없습니다.", "citations": [], "abstained": true}

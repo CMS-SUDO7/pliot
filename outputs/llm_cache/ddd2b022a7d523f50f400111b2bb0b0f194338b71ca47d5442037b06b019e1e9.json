@@ -1,0 +1,183 @@
+{
+ "prompt_sha256": "ddd2b022a7d523f50f400111b2bb0b0f194338b71ca47d5442037b06b019e1e9",
+ "model": "qwen2.5:7b",
+ "model_version": "845dbda0ea48",
+ "request": {
+  "model": "qwen2.5:7b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "너는 서민·청년 금융 지원 정책 질문에 답하는 도우미다. 답은 반드시 도구로 찾은 근거에서만 만든다.\n\n도구\n- search_docs: 정책 문서에서 조건, 한도, 금리, 일정, 대상 같은 사실을 찾는다.\n- query_table: 학자금대출 잔액 표에서 상품, 연도, 학기별 대출금액·대출잔액·금리를 조회한다.\n- calculate: 합계, 평균, 차이, 배수, 증감률을 계산한다. 계산이 필요한 질문은 직접 암산하지 말고 반드시 calculate를 쓴다.\n- answer: 최종 답을 낸다. 답할 때는 반드시 answer 도구를 호출한다.\n\n답 형식\n- final_value는 질문이 요구한 단위(원, 억원, % 등)의 숫자만 적는다. 쉼표, 단위, 기호는 붙이지 않는다.\n- 날짜처럼 숫자가 아닌 답은 짧은 문자열로 적는다.\n- citations에는 답의 근거가 된 chunk_id(예 D01#c001)와 row_id(예 R0001)만 적는다. 도구 결과에 나온 ID만 쓴다.\n- answer_text에는 근거를 들어 한두 문장으로 답을 설명한다.\n\n근거가 없을 때\n- 도구로 찾은 자료에 질문에 맞는 답이 없으면 추측하지 말고 abstained를 true로, final_value를 null로, citations를 빈 목록으로 해서 answer를 호출한다.\n"
+   },
+   {
+    "role": "user",
+    "content": "2025년 1월 납입분부터 청년도약계좌의 월 최대 기여금은 몇 원으로 늘어나는가?"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "id": "call_643yxoq4",
+      "function": {
+       "index": 0,
+       "name": "search_docs",
+       "arguments": {
+        "query": "2025년 1월 청년도약계좌 월 최대 기여금",
+        "k": 3
+       }
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_name": "search_docs",
+    "content": "{\"result\": [{\"chunk_id\": \"D06#c001\", \"score\": 0.3145, \"text\": \"[’25년 1월부터 청년도약계좌 기여금이 확대됩니다 | 2024-12-26]\\n광부 보도자료\\n보도시점 2024.12.27.(금) 조간 배포 2024.12.26.(목) 09:00\\n’25년 1월부터 청년도약계좌\\n기여금이 확대됩니다.\\nü ’24년 한 해 동안 106만 명 신규 가입, ’24년말 기준 누적 157만 명 가입\\nü ’25년 1월 납입분부터 청년도약계좌 기여금 지원 수준 확대 적용\\n- 기존 월 최대 2만 4천 원에서 3만 3천 원까지 증가 → 일반적금상품\\n으로 환산한 수익효과는 기존 연 최대 8.87%에서 9.54%까지 증가\\n- 3년만 가입을 유지하면 비과세 및 기여금 일부 지원으로 연 최대\\n7.64%의 수익효과 기대\\nü ’25년 1월부터 조건 충족시 개인신용점수에 가점이 자동 부여되며,\\n’25년 하반기부터 조건 충족시 부분인출서비스도 이용 가능\\n’24년 한 해 동안 청년도약계좌에 106만 명의 청년이 신규 가입하여,\\n’24년 말까지 누적 157만 명이 가입하였다. 청년도약계좌에 가입이 가능한\"}, {\"chunk_id\": \"D06#c005\", \"score\": 0.27, \"text\": \"[’25년 1월부터 청년도약계좌 기여금이 확대됩니다 | 2024-12-26]\\n이번에 확대되는 기여금 지원 기준은 ’25년 1월 납입분부터 적용되며,\\n신규 가입자 뿐만 아니라 ’25년 1월 이전 가입자에게도 적용된다.\\n이 외에도, 2년 이상 가입을 유지하고 800만원 이상 납입할 경우 개인\\n신용평가점수가 5~10점 이상 자동적으로 부여된다(NICE, KCB社 기준). 2년\\n이상 가입을 유지할 경우 납입원금의 40% 이내에서 부분인출할 수 있는\\n부분인출서비스는 ’25년 하반기 중에 시행되어 청년들이 계좌를 보다 꾸준히\\n유지할 수 있도록 할 예정이다.\\n’25년도 청년도약계좌 사업 예산은 3,470억 원으로, ’25년에도 기존과\\n같이 차질 없이 매월 가입을 받고 기여금을 지급해 나갈 예정이다.\\n’25.1월 청년도약계좌 가입신청 기간은 1월 2일부터 10일(영업일만 운영)로\\n취급은행* 모바일앱에서 간편하게 가입신청이 가능하며, 기존에 가입을 신청\\n하였으나 계좌를 개설하지 못했던 청년도 동 기간에 재신청이 가능하다.\"}, {\"chunk_id\": \"D06#c002\", \"score\": 0.2654, \"text\": \"[’25년 1월부터 청년도약계좌 기여금이 확대됩니다 | 2024-12-26]\\n’24년 한 해 동안 청년도약계좌에 106만 명의 청년이 신규 가입하여,\\n’24년 말까지 누적 157만 명이 가입하였다. 청년도약계좌에 가입이 가능한\\n청년이 약 600만 명(추정)인 점을 감안할 때, 청년 4명 중 1명 이상이 청년\\n도약계좌를 통해 자산을 형성해 나가고 있는 것으로 보인다.\\n그간 청년도약계좌는 가입자의 개인소득 수준에 따라 월 최대 2.1만 원\\n~2.4만 원의 기여금을 지원하고 있었으나, 연소득(총급여 기준) 4,800만 원\\n이하인 경우 기여금 매칭한도*를 초과하는 납입분에 대해서는 기여금을\\n지급 받지 못한다는 지적이 있었다.\\n* (연소득 2,400만 원 이하) 40만원, (3,600만 원 이하) 50만원, (4,800만 원 이하) 60만원 한도\\n이에 따라, ’25년 1월부터는 모든 가입자가 실제로 납입한 만큼 기여금을\\n매칭 받을 수 있도록 모든 소득구간에서 매칭한도(월 40·50·60만 원)를 납입\"}], \"error\": null}"
+   }
+  ],
+  "stream": false,
+  "options": {
+   "temperature": 0,
+   "top_k": 1,
+   "seed": 42,
+   "num_ctx": 8192,
+   "num_predict": 512
+  },
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "search_docs",
+     "description": "정책 문서 청크를 검색한다. 문서에 적힌 조건, 한도, 금리, 일정, 대상 같은 사실을 찾을 때 쓴다.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "찾을 내용(한국어 검색어)"
+       },
+       "k": {
+        "type": "integer",
+        "description": "가져올 청크 수. 생략하면 설정값"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "query_table",
+     "description": "학자금대출 잔액 표(policy_table.csv)에서 조건에 맞는 행을 조회한다. filters는 {열 이름: 값} 또는 {열 이름: [값, ...]}이고 모든 조건을 만족하는 행만 돌려준다. 사용할 수 있는 열: row_id, base_ym, product, loan_year, loan_term, loan_amount_won, balance_won, rate_pct, loan_amount_eok",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "filters": {
+        "type": "object",
+        "description": "조건. 예 {\"product\": \"일반상환학자금_등록금\", \"loan_year\": 2015}"
+       },
+       "columns": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "돌려받을 열 이름 목록"
+       }
+      },
+      "required": [
+       "filters",
+       "columns"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calculate",
+     "description": "숫자 계산을 한다. op는 sum, mean, diff(첫째-둘째), ratio(첫째/둘째), pct_change((둘째-첫째)/첫째*100) 가운데 하나이다. values 순서가 결과를 바꾼다.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "op": {
+        "type": "string",
+        "enum": [
+         "sum",
+         "mean",
+         "diff",
+         "ratio",
+         "pct_change"
+        ]
+       },
+       "values": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "description": "계산할 숫자 목록"
+       }
+      },
+      "required": [
+       "op",
+       "values"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "answer",
+     "description": "최종 답을 낸다. 근거가 없으면 abstained를 true로 한다.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "final_value": {
+        "type": [
+         "number",
+         "string",
+         "null"
+        ],
+        "description": "질문이 요구한 단위의 숫자만(쉼표·단위 없이) 또는 짧은 문자열. 근거가 없으면 null"
+       },
+       "answer_text": {
+        "type": "string",
+        "description": "근거를 든 한두 문장 설명"
+       },
+       "citations": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "근거가 된 chunk_id와 row_id 목록"
+       },
+       "abstained": {
+        "type": "boolean",
+        "description": "근거가 없어 답을 보류하면 true"
+       }
+      },
+      "required": [
+       "final_value",
+       "answer_text",
+       "citations",
+       "abstained"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "message": {
+   "role": "assistant",
+   "content": "청년도약계좌의 월 최대 기여금은 2025년 1월 납입분부터 기존의 2만 4천 원에서 3만 3천 원으로 증가합니다.\n\n参考资料：D06#c001\n\nfinal_value是33000"
+  },
+  "done_reason": "stop",
+  "eval_count": 72,
+  "prompt_eval_count": 2417
+ }
+}

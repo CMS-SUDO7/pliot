@@ -1,0 +1,185 @@
+{
+ "prompt_sha256": "c88eae3a7ab3df565ac9972372d09ee8995ed397a044cf8b1084e6967ccc75aa",
+ "model": "qwen2.5:7b",
+ "model_version": "845dbda0ea48",
+ "request": {
+  "model": "qwen2.5:7b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "너는 서민·청년 금융 지원 정책 질문에 답하는 도우미다. 답은 반드시 도구로 찾은 근거에서만 만든다.\n\n도구\n- search_docs: 정책 문서에서 조건, 한도, 금리, 일정, 대상 같은 사실을 찾는다.\n- query_table: 학자금대출 잔액 표에서 상품, 연도, 학기별 대출금액·대출잔액·금리를 조회한다.\n- calculate: 합계, 평균, 차이, 배수, 증감률을 계산한다. 계산이 필요한 질문은 직접 암산하지 말고 반드시 calculate를 쓴다.\n- answer: 최종 답을 낸다. 답할 때는 반드시 answer 도구를 호출한다.\n\n답 형식\n- final_value는 질문이 요구한 단위(원, 억원, % 등)의 숫자만 적는다. 쉼표, 단위, 기호는 붙이지 않는다.\n- 날짜처럼 숫자가 아닌 답은 짧은 문자열로 적는다.\n- citations에는 답의 근거가 된 chunk_id(예 D01#c001)와 row_id(예 R0001)만 적는다. 도구 결과에 나온 ID만 쓴다.\n- answer_text에는 근거를 들어 한두 문장으로 답을 설명한다.\n\n근거가 없을 때\n- 도구로 찾은 자료에 질문에 맞는 답이 없으면 추측하지 말고 abstained를 true로, final_value를 null로, citations를 빈 목록으로 해서 answer를 호출한다.\n"
+   },
+   {
+    "role": "user",
+    "content": "학자금대출 잔액 표에서 은행대출보증_생활비 상품 전체 행의 평균 금리는 몇 %인가?"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "id": "call_8vbwnu0m",
+      "function": {
+       "index": 0,
+       "name": "query_table",
+       "arguments": {
+        "filters": {},
+        "columns": [
+         "rate_pct"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "tool_name": "query_table",
+    "content": "{\"result\": [{\"row_id\": \"R0001\", \"rate_pct\": 5.8}, {\"row_id\": \"R0002\", \"rate_pct\": 5.7}, {\"row_id\": \"R0003\", \"rate_pct\": 5.2}, {\"row_id\": \"R0004\", \"rate_pct\": 4.9}, {\"row_id\": \"R0005\", \"rate_pct\": 4.9}, {\"row_id\": \"R0006\", \"rate_pct\": 3.9}, {\"row_id\": \"R0007\", \"rate_pct\": 3.9}, {\"row_id\": \"R0008\", \"rate_pct\": 3.9}, {\"row_id\": \"R0009\", \"rate_pct\": 2.9}, {\"row_id\": \"R0010\", \"rate_pct\": 2.9}, {\"row_id\": \"R0011\", \"rate_pct\": 2.9}, {\"row_id\": \"R0012\", \"rate_pct\": 2.9}, {\"row_id\": \"R0013\", \"rate_pct\": 2.9}, {\"row_id\": \"R0014\", \"rate_pct\": 2.9}, {\"row_id\": \"R0015\", \"rate_pct\": 2.7}, {\"row_id\": \"R0016\", \"rate_pct\": 2.7}, {\"row_id\": \"R0017\", \"rate_pct\": 2.5}, {\"row_id\": \"R0018\", \"rate_pct\": 2.5}, {\"row_id\": \"R0019\", \"rate_pct\": 2.25}, {\"row_id\": \"R0020\", \"rate_pct\": 2.2}, {\"row_id\": \"R0021\", \"rate_pct\": 2.2}, {\"row_id\": \"R0022\", \"rate_pct\": 2.2}, {\"row_id\": \"R0023\", \"rate_pct\": 2.2}, {\"row_id\": \"R0024\", \"rate_pct\": 2.0}, {\"row_id\": \"R0025\", \"rate_pct\": 1.85}, {\"row_id\": \"R0026\", \"rate_pct\": 1.7}, {\"row_id\": \"R0027\", \"rate_pct\": 1.7}, {\"row_id\": \"R0028\", \"rate_pct\": 1.7}, {\"row_id\": \"R0029\", \"rate_pct\": 1.7}, {\"row_id\": \"R0030\", \"rate_pct\": 1.7}, {\"row_id\": \"R0031\", \"rate_pct\": 1.7}, {\"row_id\": \"R0032\", \"rate_pct\": 1.7}, {\"row_id\": \"R0033\", \"rate_pct\": 1.7}, {\"row_id\": \"R0034\", \"rate_pct\": 1.7}, {\"row_id\": \"R0035\", \"rate_pct\": 1.7}, {\"row_id\": \"R0036\", \"rate_pct\": 1.7}, {\"row_id\": \"R0037\", \"rate_pct\": 1.7}, {\"row_id\": \"R0038\", \"rate_pct\": 5.7}, {\"row_id\": \"R0039\", \"rate_pct\": 5.2}, {\"row_id\": \"R0040\", \"rate_pct\": 4.9}, {\"row_id\": \"R0041\", \"rate_pct\": 4.9}, {\"row_id\": \"R0042\", \"rate_pct\": 3.9}, {\"row_id\": \"R0043\", \"rate_pct\": 3.9}, {\"row_id\": \"R0044\", \"rate_pct\": 2.9}, {\"row_id\": \"R0045\", \"rate_pct\": 2.9}, {\"row_id\": \"R0046\", \"rate_pct\": 2.9}, {\"row_id\": \"R0047\", \"rate_pct\": 2.9}, {\"row_id\": \"R0048\", \"rate_pct\": 2.9}, {\"row_id\": \"R0049\", \"rate_pct\": 2.7}, {\"row_id\": \"R0050\", \"rate_pct\": 2.7}, {\"row_id\": \"R0051\", \"rate_pct\": 2.5}, {\"row_id\": \"R0052\", \"rate_pct\": 2.5}, {\"row_id\": \"R0053\", \"rate_pct\": 2.25}, {\"row_id\": \"R0054\", \"rate_pct\": 2.2}, {\"row_id\": \"R0055\", \"rate_pct\": 2.2}, {\"row_id\": \"R0056\", \"rate_pct\": 2.2}, {\"row_id\": \"R0057\", \"rate_pct\": 2.2}, {\"row_id\": \"R0058\", \"rate_pct\": 2.0}, {\"row_id\": \"R0059\", \"rate_pct\": 1.85}, {\"row_id\": \"R0060\", \"rate_pct\": 1.7}, {\"row_id\": \"R0061\", \"rate_pct\": 1.7}, {\"row_id\": \"R0062\", \"rate_pct\": 1.7}, {\"row_id\": \"R0063\", \"rate_pct\": 1.7}, {\"row_id\": \"R0064\", \"rate_pct\": 1.7}, {\"row_id\": \"R0065\", \"rate_pct\": 1.7}, {\"row_id\": \"R0066\", \"rate_pct\": 1.7}, {\"row_id\": \"R0067\", \"rate_pct\": 1.7}, {\"row_id\": \"R0068\", \"rate_pct\": 1.7}, {\"row_id\": \"R0069\", \"rate_pct\": 1.7}, {\"row_id\": \"R0070\", \"rate_pct\": 5.8}, {\"row_id\": \"R0071\", \"rate_pct\": 5.7}, {\"row_id\": \"R0072\", \"rate_pct\": 4.9}, {\"row_id\": \"R0073\", \"rate_pct\": 3.9}, {\"row_id\": \"R0074\", \"rate_pct\": 3.9}, {\"row_id\": \"R0075\", \"rate_pct\": 2.9}, {\"row_id\": \"R0076\", \"rate_pct\": 2.9}, {\"row_id\": \"R0077\", \"rate_pct\": 2.9}, {\"row_id\": \"R0078\", \"rate_pct\": 2.9}, {\"row_id\": \"R0079\", \"rate_pct\": 2.7}, {\"row_id\": \"R0080\", \"rate_pct\": 2.5}, {\"row_id\": \"R0081\", \"rate_pct\": 2.5}, {\"row_id\": \"R0082\", \"rate_pct\": 2.25}, {\"row_id\": \"R0083\", \"rate_pct\": 2.2}, {\"row_id\": \"R0084\", \"rate_pct\": 2.2}, {\"row_id\": \"R0085\", \"rate_pct\": 2.2}, {\"row_id\": \"R0086\", \"rate_pct\": 2.2}, {\"row_id\": \"R0087\", \"rate_pct\": 1.7}, {\"row_id\": \"R0088\", \"rate_pct\": 1.7}, {\"row_id\": \"R0089\", \"rate_pct\": 1.7}, {\"row_id\": \"R0090\", \"rate_pct\": 1.7}, {\"row_id\": \"R0091\", \"rate_pct\": 1.7}, {\"row_id\": \"R0092\", \"rate_pct\": 1.7}, {\"row_id\": \"R0093\", \"rate_pct\": 1.7}, {\"row_id\": \"R0094\", \"rate_pct\": 1.7}, {\"row_id\": \"R0095\", \"rate_pct\": 1.7}, {\"row_id\": \"R0096\", \"rate_pct\": 1.7}, {\"row_id\": \"R0097\", \"rate_pct\": 1.7}, {\"row_id\": \"R0098\", \"rate_pct\": 1.7}, {\"row_id\": \"R0099\", \"rate_pct\": 2.9}, {\"row_id\": \"R0100\", \"rate_pct\": 2.9}, {\"row_id\": \"R0101\", \"rate_pct\": 2.9}, {\"row_id\": \"R0102\", \"rate_pct\": 2.9}, {\"row_id\": \"R0103\", \"rate_pct\": 2.9}, {\"row_id\": \"R0104\", \"rate_pct\": 2.9}, {\"row_id\": \"R0105\", \"rate_pct\": 2.9}, {\"row_id\": \"R0106\", \"rate_pct\": 2.9}, {\"row_id\": \"R0107\", \"rate_pct\": 2.9}, {\"row_id\": \"R0108\", \"rate_pct\": 2.9}, {\"row_id\": \"R0109\", \"rate_pct\": 4.9}, {\"row_id\": \"R0110\", \"rate_pct\": 5.7}, {\"row_id\": \"R0111\", \"rate_pct\": 4.9}, {\"row_id\": \"R0112\", \"rate_pct\": 5.2}, {\"row_id\": \"R0113\", \"rate_pct\": 4.9}, {\"row_id\": \"R0114\", \"rate_pct\": 4.9}, {\"row_id\": \"R0115\", \"rate_pct\": 3.9}, {\"row_id\": \"R0116\", \"rate_pct\": 3.9}, {\"row_id\": \"R0117\", \"rate_pct\": 3.9}, {\"row_id\": \"R0118\", \"rate_pct\": 2.9}, {\"row_id\": \"R0119\", \"rate_pct\": 2.9}, {\"row_id\": \"R0120\", \"rate_pct\": 2.9}, {\"row_id\": \"R0121\", \"rate_pct\": 2.9}, {\"row_id\": \"R0122\", \"rate_pct\": 2.9}, {\"row_id\": \"R0123\", \"rate_pct\": 2.9}, {\"row_id\": \"R0124\", \"rate_pct\": 2.7}, {\"row_id\": \"R0125\", \"rate_pct\": 2.7}, {\"row_id\": \"R0126\", \"rate_pct\": 2.5}, {\"row_id\": \"R0127\", \"rate_pct\": 2.5}, {\"row_id\": \"R0128\", \"rate_pct\": 2.25}, {\"row_id\": \"R0129\", \"rate_pct\": 2.2}, {\"row_id\": \"R0130\", \"rate_pct\": 2.2}, {\"row_id\": \"R0131\", \"rate_pct\": 2.2}, {\"row_id\": \"R0132\", \"rate_pct\": 2.2}, {\"row_id\": \"R0133\", \"rate_pct\": 2.0}, {\"row_id\": \"R0134\", \"rate_pct\": 1.85}, {\"row_id\": \"R0135\", \"rate_pct\": 1.7}, {\"row_id\": \"R0136\", \"rate_pct\": 1.7}, {\"row_id\": \"R0137\", \"rate_pct\": 1.7}, {\"row_id\": \"R0138\", \"rate_pct\": 1.7}, {\"row_id\": \"R0139\", \"rate_pct\": 1.7}, {\"row_id\": \"R0140\", \"rate_pct\": 1.7}, {\"row_id\": \"R0141\", \"rate_pct\": 1.7}, {\"row_id\": \"R0142\", \"rate_pct\": 1.7}, {\"row_id\": \"R0143\", \"rate_pct\": 1.7}, {\"row_id\": \"R0144\", \"rate_pct\": 1.7}, {\"row_id\": \"R0145\", \"rate_pct\": 5.7}, {\"row_id\": \"R0146\", \"rate_pct\": 4.9}, {\"row_id\": \"R0147\", \"rate_pct\": 5.2}, {\"row_id\": \"R0148\", \"rate_pct\": 4.9}, {\"row_id\": \"R0149\", \"rate_pct\": 4.9}, {\"row_id\": \"R0150\", \"rate_pct\": 3.9}, {\"row_id\": \"R0151\", \"rate_pct\": 3.9}, {\"row_id\": \"R0152\", \"rate_pct\": 2.9}, {\"row_id\": \"R0153\", \"rate_pct\": 2.9}, {\"row_id\": \"R0154\", \"rate_pct\": 2.9}, {\"row_id\": \"R0155\", \"rate_pct\": 2.9}, {\"row_id\": \"R0156\", \"rate_pct\": 2.9}, {\"row_id\": \"R0157\", \"rate_pct\": 2.7}, {\"row_id\": \"R0158\", \"rate_pct\": 2.7}, {\"row_id\": \"R0159\", \"rate_pct\": 2.5}, {\"row_id\": \"R0160\", \"rate_pct\": 2.5}, {\"row_id\": \"R0161\", \"rate_pct\": 2.25}, {\"row_id\": \"R0162\", \"rate_pct\": 2.2}, {\"row_id\": \"R0163\", \"rate_pct\": 2.2}, {\"row_id\": \"R0164\", \"rate_pct\": 2.2}, {\"row_id\": \"R0165\", \"rate_pct\": 2.2}, {\"row_id\": \"R0166\", \"rate_pct\": 2.0}, {\"row_id\": \"R0167\", \"rate_pct\": 1.85}, {\"row_id\": \"R0168\", \"rate_pct\": 1.7}, {\"row_id\": \"R0169\", \"rate_pct\": 1.7}, {\"row_id\": \"R0170\", \"rate_pct\": 1.7}, {\"row_id\": \"R0171\", \"rate_pct\": 1.7}, {\"row_id\": \"R0172\", \"rate_pct\": 1.7}, {\"row_id\": \"R0173\", \"rate_pct\": 1.7}, {\"row_id\": \"R0174\", \"rate_pct\": 1.7}, {\"row_id\": \"R0175\", \"rate_pct\": 1.7}, {\"row_id\": \"R0176\", \"rate_pct\": 1.7}, {\"row_id\": \"R0177\", \"rate_pct\": 1.7}, {\"row_id\": \"R0178\", \"rate_pct\": 2.9}, {\"row_id\": \"R0179\", \"rate_pct\": 2.9}, {\"row_id\": \"R0180\", \"rate_pct\": 7.0}, {\"row_id\": \"R0181\", \"rate_pct\": 6.95}, {\"row_id\": \"R0182\", \"rate_pct\": 7.05}, {\"row_id\": \"R0183\", \"rate_pct\": 6.84}, {\"row_id\": \"R0184\", \"rate_pct\": 6.59}, {\"row_id\": \"R0185\", \"rate_pct\": 6.59}, {\"row_id\": \"R0186\", \"rate_pct\": 6.66}, {\"row_id\": \"R0187\", \"rate_pct\": 7.65}, {\"row_id\": \"R0188\", \"rate_pct\": 7.65}, {\"row_id\": \"R0189\", \"rate_pct\": 7.8}, {\"row_id\": \"R0190\", \"rate_pct\": 7.3}, {\"row_id\": \"R0191\", \"rate_pct\": 6.84}, {\"row_id\": \"R0192\", \"rate_pct\": 6.59}, {\"row_id\": \"R0193\", \"rate_pct\": 6.66}, {\"row_id\": \"R0194\", \"rate_pct\": 7.65}, {\"row_id\": \"R0195\", \"rate_pct\": 7.8}, {\"row_id\": \"R0196\", \"rate_pct\": 7.3}, {\"row_id\": \"R0197\", \"rate_pct\": 6.95}, {\"row_id\": \"R0198\", \"rate_pct\": 7.05}, {\"row_id\": \"R0199\", \"rate_pct\": 6.84}, {\"row_id\": \"R0200\", \"rate_pct\": 6.59}, {\"row_id\": \"R0201\", \"rate_pct\": 6.66}, {\"row_id\": \"R0202\", \"rate_pct\": 7.65}, {\"row_id\": \"R0203\", \"rate_pct\": 7.65}, {\"row_id\": \"R0204\", \"rate_pct\": 7.8}, {\"row_id\": \"R0205\", \"rate_pct\": 7.3}, {\"row_id\": \"R0206\", \"rate_pct\": 7.3}], \"error\": null}"
+   }
+  ],
+  "stream": false,
+  "options": {
+   "temperature": 0,
+   "top_k": 1,
+   "seed": 42,
+   "num_ctx": 8192,
+   "num_predict": 512
+  },
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "search_docs",
+     "description": "정책 문서 청크를 검색한다. 문서에 적힌 조건, 한도, 금리, 일정, 대상 같은 사실을 찾을 때 쓴다.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "찾을 내용(한국어 검색어)"
+       },
+       "k": {
+        "type": "integer",
+        "description": "가져올 청크 수. 생략하면 설정값"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "query_table",
+     "description": "학자금대출 잔액 표(policy_table.csv)에서 조건에 맞는 행을 조회한다. filters는 {열 이름: 값} 또는 {열 이름: [값, ...]}이고 모든 조건을 만족하는 행만 돌려준다. 사용할 수 있는 열: row_id, base_ym, product, loan_year, loan_term, loan_amount_won, balance_won, rate_pct, loan_amount_eok",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "filters": {
+        "type": "object",
+        "description": "조건. 예 {\"product\": \"일반상환학자금_등록금\", \"loan_year\": 2015}"
+       },
+       "columns": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "돌려받을 열 이름 목록"
+       }
+      },
+      "required": [
+       "filters",
+       "columns"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calculate",
+     "description": "숫자 계산을 한다. op는 sum, mean, diff(첫째-둘째), ratio(첫째/둘째), pct_change((둘째-첫째)/첫째*100) 가운데 하나이다. values 순서가 결과를 바꾼다.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "op": {
+        "type": "string",
+        "enum": [
+         "sum",
+         "mean",
+         "diff",
+         "ratio",
+         "pct_change"
+        ]
+       },
+       "values": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "description": "계산할 숫자 목록"
+       }
+      },
+      "required": [
+       "op",
+       "values"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "answer",
+     "description": "최종 답을 낸다. 근거가 없으면 abstained를 true로 한다.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "final_value": {
+        "type": [
+         "number",
+         "string",
+         "null"
+        ],
+        "description": "질문이 요구한 단위의 숫자만(쉼표·단위 없이) 또는 짧은 문자열. 근거가 없으면 null"
+       },
+       "answer_text": {
+        "type": "string",
+        "description": "근거를 든 한두 문장 설명"
+       },
+       "citations": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "근거가 된 chunk_id와 row_id 목록"
+       },
+       "abstained": {
+        "type": "boolean",
+        "description": "근거가 없어 답을 보류하면 true"
+       }
+      },
+      "required": [
+       "final_value",
+       "answer_text",
+       "citations",
+       "abstained"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "message": {
+   "role": "assistant",
+   "content": ""
+  },
+  "done_reason": "length",
+  "eval_count": 512,
+  "prompt_eval_count": 5287
+ }
+}
