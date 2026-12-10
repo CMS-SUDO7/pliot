@@ -1,0 +1,17 @@
+question_id,qtype,flags,answer_text
+eval_q001,document_fact,wrong_answer,2024년의 정확한 상환기준소득 정보는 아직 공개되지 않았습니다.
+eval_q002,document_fact,wrong_answer,2024년 10월 말부터 햇살론유스를 이용할 수 있게 된 저소득 청년사업자의 연소득 기준은 공시되지 않았습니다.
+eval_q003,document_fact,wrong_answer,정확한 규모는 알려지지 않았습니다.
+eval_q004,document_fact,wrong_answer,"학기별 신청 마감일은 일반적으로 각 대학에서 정해지므로, 정확한 날짜는 해당 대학 웹사이트나 학자금관리공단을 확인해보세요."
+eval_q005,table_lookup,wrong_answer,이 정보는 제공된 데이터에서 확인할 수 없습니다.
+eval_q006,table_lookup,wrong_answer,해당 정보는 제공된 데이터에서 확인할 수 없습니다.
+eval_q007,table_lookup,wrong_answer,요청하신 정보는 제가 알고 있지 않습니다.
+eval_q008,table_lookup,wrong_answer,답변을 제공할 수 있는 정보가 충분하지 않습니다.
+eval_q009,table_calc,wrong_answer;calc_mismatch,데이터가 충분하지 않아 정확한 증가율을 계산할 수 없습니다.
+eval_q010,table_calc,wrong_answer;calc_mismatch,데이터가 제공되지 않았습니다.
+eval_q011,table_calc,wrong_answer;calc_mismatch,이 정보는 제공된 데이터에서 얻을 수 없습니다.
+eval_q012,table_calc,wrong_answer;calc_mismatch,2010년 1학기 취업후상환학자금_등록금 대출금액의 정확한 합은 제공되지 않았습니다.
+eval_q013,doc_plus_calc,wrong_answer;calc_mismatch,제3차 저금리 전환대출의 대상 기간에 실행된 일반상환학자금_생활비 대출의 대출잔액 합계는 제가 알고 있는 정보로는 확인할 수 없습니다.
+eval_q014,doc_plus_calc,wrong_answer;calc_mismatch,2026학년도 1학기 보도자료에서 1.7% 금리의 첫해 1학기와 2025년 1학기 사이 취업후상환학자금_생활비 대출잔액 차이에 대한 정보가 제공되지 않았습니다.
+eval_q015,doc_plus_calc,wrong_answer;calc_mismatch,제3차 저금리 전환대출의 최고 금리와 일반상환학자금 상품의 대출잔액 합계에 대한 정확한 데이터는 제공되지 않았습니다.
+eval_q016,doc_plus_calc,wrong_answer;calc_mismatch,확대된 연간 한도 정보와 전년 같은 학기 대출금액이 제공되지 않아 정확한 증가율을 계산할 수 없습니다.

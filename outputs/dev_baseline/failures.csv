@@ -1,0 +1,33 @@
+question_id,qtype,flags,answer_text
+dev_q001,document_fact,wrong_answer;not_grounded,"2025년 1월 납입분부터 청년도약계좌의 월 최대 기여금은 250,000원으로 늘어납니다."
+dev_q002,document_fact,wrong_answer,2026년 3월 출시된 청년 미래이음 대출의 정확한 금리는 제공되지 않았습니다.
+dev_q003,document_fact,wrong_answer,자금용처 증빙 없이 처음 받을 수 있는 대출금액은 정확한 금액을 알 수 없습니다. 금융기관마다 상이한 조건이 적용됩니다.
+dev_q004,document_fact,wrong_answer,이 정보는 제공되지 않았습니다.
+dev_q005,document_fact,wrong_answer;not_grounded,"2024년 10월 발표된 방안에 따르면, 햇살론뱅크 이용자에게는 최장 7년의 분할상환 기간이 지원됩니다."
+dev_q006,document_fact,wrong_answer;not_grounded,"2026년 3월 발표에 따르면, 34세 이하 자영업자의 미소금융 운영자금 대출 한도가 최대 50만원으로 확대되었습니다."
+dev_q007,document_fact,wrong_answer,2025년 2월 발표의 정확한 햇살론 유스 공급액 확대 금액은 알려져 있지 않습니다.
+dev_q008,document_fact,wrong_answer;not_grounded,2024년 10월 발표된 방안에 따르면 채무자에 대한 추심은 7일에 한 번만 가능하다.
+dev_q009,table_lookup,wrong_answer,"요청하신 정보는 제공할 수 없습니다. 해당 데이터베이스에 2009년 1학기의 금리 정보가 없거나, 구체적인 정보가 없습니다."
+dev_q010,table_lookup,wrong_answer,해당 정보는 제공된 데이터에서 확인할 수 없습니다.
+dev_q011,table_lookup,wrong_answer,요청하신 정보는 제공할 수 없습니다. 해당 데이터베이스에 2012년 3학기 일반상환학자금_등록금 대출금액 정보가 없거나 접근할 수 없습니다.
+dev_q012,table_lookup,wrong_answer,데이터가 없습니다. 최신 학자금 대출 잔액 정보는 한국장학재단 공식 웹사이트를 확인해보세요.
+dev_q013,table_lookup,wrong_answer,답변을 찾을 수 없습니다.
+dev_q014,table_lookup,wrong_answer,데이터가 제공되지 않았습니다.
+dev_q015,table_lookup,wrong_answer,학자금 대출 잔액 표에서 정확한 정보를 찾을 수 없습니다. 해당 정보는 정부 웹사이트나 관련 기관에서 확인해야 합니다.
+dev_q016,table_lookup,wrong_answer,데이터가 부족하여 정확한 답변을 제공할 수 없습니다.
+dev_q017,table_calc,wrong_answer;calc_mismatch,2025년 2학기와 1학기의 취업후상환학자금_생활비 대출잔액 차이에 대한 정보가 제공되지 않았습니다.
+dev_q018,table_calc,wrong_answer;calc_mismatch,학점은행제 학습자 학자금대출 전체 행의 대출잔액 합계는 제공되지 않은 정보입니다.
+dev_q019,table_calc,wrong_answer;calc_mismatch,요청하신 정보로는 변동률을 계산할 수 없습니다.
+dev_q020,table_calc,wrong_answer;calc_mismatch,데이터가 부족하여 정확한 답변을 제공할 수 없습니다.
+dev_q021,table_calc,wrong_answer;calc_mismatch,2024년 2학기와 1학기의 일반상환학자금_생활비 대출잔액 차이를 제공하지 않았습니다.
+dev_q022,table_calc,wrong_answer;calc_mismatch,이 정보는 제공된 데이터에서 추출할 수 없습니다.
+dev_q023,table_calc,wrong_answer;calc_mismatch,해당 정보가 제공되지 않아 정확한 변동률을 계산할 수 없습니다.
+dev_q024,table_calc,wrong_answer;calc_mismatch,이 질문에 대한 정보가 제공된 데이터에서 찾을 수 없습니다.
+dev_q025,doc_plus_calc,wrong_answer;calc_mismatch,답변을 위해서는 제3차 저금리 전환대출의 대상 기간과 등록금 대출금액의 변화량이 필요합니다.
+dev_q026,doc_plus_calc,wrong_answer;calc_mismatch,해당 정보는 주어진 문구에서 추론할 수 없습니다.
+dev_q027,doc_plus_calc,wrong_answer;calc_mismatch,이 질문에 대한 정확한 금액을 알 수 없습니다. 대출잔액 합계는 각 대출자의 상황에 따라 다르기 때문입니다.
+dev_q028,doc_plus_calc,wrong_answer;calc_mismatch,제3차 저금리 전환대출의 대상 기간과 관련된 정확한 대출금액 합계는 알려져 있지 않습니다.
+dev_q029,doc_plus_calc,wrong_answer;calc_mismatch,2024학년도 학자금 대출의 정확한 금리와 1·2학기 대출금액 합계는 아직 공시되지 않았습니다.
+dev_q030,doc_plus_calc,wrong_answer;calc_mismatch,답변 가능한 정보가 충분하지 않습니다.
+dev_q031,doc_plus_calc,wrong_answer;calc_mismatch,데이터가 제공되지 않아 답변할 수 없습니다.
+dev_q032,doc_plus_calc,wrong_answer;calc_mismatch,이 질문에 대한 정보가 제공되지 않았습니다.

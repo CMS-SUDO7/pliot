@@ -1,0 +1,32 @@
+question_id,qtype,flags,answer_text
+dev_q001,document_fact,wrong_answer,청년도약계좌의 월 최대 기여금은 2025년 1월 납입분부터 기존의 2만 4천 원에서 3만 3천 원으로 증가합니다. 参考资料：D06#c001 final_value是33000
+dev_q003,document_fact,wrong_answer,
+dev_q004,document_fact,wrong_answer,"quiry_table 함수를 통해 2020년 8월 특례보증 햇살론youth의 1인당 평균 공급금액을 찾을 수 없었습니다. 그러나 문서에서 1인당 평균 공급금액이 2020년 8월 특례보증 시행 전 3.0백만원, 시행 후 4.5백만원으로 증가한 것을 확인할 수 있습니다. 이는 50% 증가한 것으로 추정됩니다. 따라서 2020년 8월 특례보증 햇살론youth의 1인당 평균 공급금액은 4500원입니다. answer_text: 2020년 8월 특례보증이 시행된 후 햇살론youth의 1인당 평균 공급금액은 4.5백만원으로, 이는 시행 전 3.0백만원 대비 50% 증가한 금액입니다. citations: [""D05#c002"", ""D05#c003""] final_value: 4500"
+dev_q005,document_fact,wrong_answer,"분석한 결과, 2024년 10월 발표된 방안에서 햇살론뱅크 이용자에게 지원하는 분할상환 기간은 최장 10년입니다. cilations: [""D10#c001""] answer_text: 2024년 10월 발표된 정부 방안에 따르면, 햇살론뱅크 이용자에게는 최장 10년의 분할상환 기간이 지원됩니다."
+dev_q006,document_fact,wrong_answer,nquinalta 다음은 찾은 정보입니다: - 34세 이하 자영업자는 기존 미소금융 운영자금의 대출 한도를 2000만 원에서 최대 3000만 원으로 확대되었다. 따라서 2026년 3월 발표에서 34세 이하 자영업자의 미소금융 운영자금 대출 한도는 최대 3000만 원으로 확대되었습니다. citations: D07#c002 answer_text: 2026년 3월 발표에 따르면 34세 이하 자영업자의 미소금융 운영자금 대출 한도는 기존 2000만 원에서 최대 3000만 원으로 확대되었다. final_value: 30000000 abstained: false
+dev_q007,document_fact,wrong_answer,"론문에 따르면, 2025년 2월 발표에서 햇살론 유스 공급액은 2000억 원에서 3000억 원으로 확대되었다. 参考资料：D08#c003，提及了2025年2月的政策，其中提到“特别是，针对青年的‘阳光贷款青年版’的供应额度也从2000亿元增加到3000亿元。” 最终答案：3000억 원 ationale: D08#c003"
+dev_q008,document_fact,wrong_answer,".chomp {""name"": ""search_docs"", ""arguments"": {""query"":""2024년 10월, 추심 횟수, 7일""}} </tool_call>"
+dev_q009,table_lookup,wrong_answer,2009년 1학기 은행대출보증_등록금에 대한 금리 정보가 제공된 데이터에서 찾을 수 없습니다.
+dev_q010,table_lookup,wrong_answer,2025년 1학기 일반상환학자금_WEST연수비에 대한 대출잔액 정보가 제공된 데이터에서 찾을 수 없습니다.
+dev_q011,table_lookup,wrong_answer,2012년 3학기 일반상환학자금_등록금에 대한 대출금액 정보가 표에 없습니다.
+dev_q012,table_lookup,wrong_answer,2022년 2학기 한국장학재단 일반전환대출의 대출잔액 정보가 제공된 표에서 찾을 수 없습니다.
+dev_q013,table_lookup,wrong_answer,2017년 2학기 일반상환학자금_생활비에 대한 금리 정보가 제공된 데이터에서 찾을 수 없습니다.
+dev_q014,table_lookup,wrong_answer,2006년 2학기 은행대출보증_생활비 상품에 대한 대출금액 정보가 표에 없습니다.
+dev_q015,table_lookup,wrong_answer,2019년 2학기 취업후상환학자금_등록금에 대한 대출잔액 정보가 제공된 데이터에서 찾을 수 없습니다.
+dev_q016,table_lookup,wrong_answer,2015년 1학기 한국장학재단 든든전환대출의 대출금액은 20769442517원입니다.
+dev_q017,table_calc,wrong_answer;calc_mismatch,2025년 2학기와 1학기의 취업후상환학자금_생활비 대출잔액 데이터가 없습니다.
+dev_q018,table_calc,wrong_answer;not_grounded;citation_invalid;calc_mismatch,학점은행제 학습자 학자금대출 전체 행의 대출잔액 합계는 39878003549원입니다.
+dev_q019,table_calc,wrong_answer;calc_mismatch,2018년과 2019년의 일반상환학자금_WEST연수비 1학기 대출금액 정보를 찾을 수 없어 변동률을 계산할 수 없습니다.
+dev_q020,table_calc,wrong_answer;calc_mismatch,2014년 2학기와 2015년 1학기 한국장학재단 일반전환대출의 대출금액 데이터가 표에 없습니다.
+dev_q021,table_calc,wrong_answer;calc_mismatch,abstained: true final_value: null citations: [] 조회한 결과 2024년 1학기와 2학기의 일반상환학자금_생활비 대출잔액이 모두 존재하지 않습니다.
+dev_q022,table_calc,wrong_answer;calc_mismatch,2025년 1학기 취업후상환학자금_생활비 또는 일반상환학자금_생활비의 대출금액 정보가 없어 답변할 수 없습니다.
+dev_q023,table_calc,not_grounded;citation_invalid,2009년 2학기의 금리 5.8%에서 2013년 1학기의 금리 2.9%로 변했을 때 금리는 -50.0% 감소했습니다.
+dev_q024,table_calc,wrong_answer;calc_mismatch,2009년 은행대출보증_등록금생활비 상품의 대출잔액 합계는 2297088953원입니다.
+dev_q025,doc_plus_calc,wrong_answer;calc_mismatch,"먼저, 2015년 제3차 저금리 전환대출의 첫 학기와 마지막 학기 대출금액을 확인하겠습니다. 첫 학기 대출금액은 7,906,563,459원이고, 마지막 학기 대출금액은 6,580,740,422원입니다. 이 두 값 사이의 변동률을 계산해보겠습니다. 1. 첫 학기 대출금액: 7,906,563,459원 2. 마지막 학기 대출금액: 6,580,740,422원 변동률 = (6,580,740,422 - 7,906,563,459) / 7,906,563,459 * 100 = -17.24% 따라서, 제3차 저금리 전환대출 대상 기간의 첫 학기와 마지막 학기 사이 일반상환학자금_등록금 대출금액은 17.24% 감소했습니다. answer_text: 2015년 제3차 저금리 전환대출의 첫 학기와 마지막 학기 대출금액을 비교한 결과, 일반상환학자금_등록금 대출금액은 17.24% 감소했습니다. citations: [D01#c002, D01#c001, D02#c003] final_value: -17.24 citations: [D01#c002, D01#c001, D02#c003]"
+dev_q026,doc_plus_calc,wrong_answer;calc_mismatch,2026학년도 1학기 일반상환학자금_등록금 조건에 맞는 행을 찾을 수 없습니다.
+dev_q027,doc_plus_calc,wrong_answer;not_grounded;citation_invalid;calc_mismatch,제3차 저금리 전환대출 대상 금리 범위의 최저 금리가 적용된 일반상환학자금_등록금 행들의 대출잔액 합계는 532195598329원입니다.
+dev_q029,doc_plus_calc,wrong_answer;calc_mismatch,"2024학년도 학자금대출의 금리는 1.7%로 동결되었으며, 같은 금리가 처음 적용된 해인 2005년 일반상환학자금_생활비 1·2학기 대출금액 합계는 326911300000원입니다."
+dev_q030,doc_plus_calc,wrong_answer;calc_mismatch,abstained: true final_value: null citations: [] 근거가 충분하지 않아 답변을 보류합니다.
+dev_q031,doc_plus_calc,wrong_answer;not_grounded;citation_invalid;calc_mismatch,2022년 일반상환학자금_생활비 1·2학기 대출잔액 평균은 51288344355원입니다.
+dev_q032,doc_plus_calc,wrong_answer;calc_mismatch,2024년 1학기 일반상환학자금_등록금과 취업후상환학자금_등록금의 대출금액 정보가 제공되지 않아 답변을 보류합니다.
+dev_q033,no_evidence,wrong_answer;not_grounded,"2025년도 청년도약계좌 사업 예산은 3,470억 원입니다."

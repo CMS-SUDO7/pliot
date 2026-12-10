@@ -1,0 +1,16 @@
+question_id,qtype,flags,answer_text
+eval_q002,document_fact,wrong_answer,"quiry_text에 따르면, 2024년 10월 말부터 햇살론유스를 이용할 수 있게 된 저소득 청년사업자의 연소득 기준은 3500만 원 이하입니다. citations: [""D04#c002"", ""D10#c002""] answer_text: ""2024년 10월 말부터 햇살론유스를 이용할 수 있게 된 저소득 청년사업자의 연소득 기준은 3500만 원 이하입니다."" final_value: 35000000 citations: [""D04#c002"", ""D10#c002""]"
+eval_q003,document_fact,wrong_answer,"2025년 2월 발표에 따르면, 정부가 확대한 올해 정책서민금융 공급 규모는 1180000000000원입니다."
+eval_q004,document_fact,wrong_answer,"2026학년도 1학기 학자금대출 신청은 1월 5일부터 가능하며, 5월 20일까지 신청이 가능합니다. cilations: [""D03#c002"", ""D03#c001"", ""D03#c005"", ""D03#c004""] answer_text: 2026학년도 1학기 학자금대출 신청은 1월 5일부터 시작되며, 5월 20일까지 신청이 가능합니다. 이는 여러 문서에서 확인할 수 있습니다."
+eval_q005,table_lookup,wrong_answer,2025년 2학기 취업후상환학자금_생활비에 대한 대출잔액 정보가 제공된 데이터에서 찾을 수 없습니다.
+eval_q006,table_lookup,wrong_answer,2024년 1학기 학점은행제 학습자 학자금대출 정보가 표에 없습니다.
+eval_q007,table_lookup,wrong_answer;not_grounded;citation_invalid,2010년 1학기 일반상환학자금_등록금생활비의 대출금액은 562억원입니다.
+eval_q008,table_lookup,wrong_answer,2010년 2학기 취업후상환학자금_등록금에 대한 대출 정보가 표에 없습니다.
+eval_q009,table_calc,wrong_answer;calc_mismatch,2026学年的1学期学金贷款信息中没有提供2020年至2025年期间一般偿还学金贷款（注册费）1学期贷款金额的具体数据，因此无法计算出贷款金额的增长率。
+eval_q010,table_calc,wrong_answer;calc_mismatch,
+eval_q011,table_calc,wrong_answer;calc_mismatch,2025년 1학기 일반상환학자금_등록금과 취업후상환학자금_등록금의 대출금액 정보가 제공된 데이터에서 찾을 수 없습니다.
+eval_q012,table_calc,wrong_answer;calc_mismatch,2010년 1학기 취업후상환학자금_등록금의 대출금액은 표에 나타나지 않습니다.
+eval_q013,doc_plus_calc,wrong_answer;calc_mismatch,"2024년 제3차 저금리 전환대출의 대상 기간에 실행된 일반상환학자금_생활비 대출의 대출잔액 합계는 30,203,874,8514원입니다."
+eval_q014,doc_plus_calc,wrong_answer;calc_mismatch,2025년 1학기와 2026년 1학기 취업후상환학자금_생활비 대출잔액 데이터가 policy_table.csv에서 찾을 수 없습니다.
+eval_q015,doc_plus_calc,wrong_answer;calc_mismatch,제3차 저금리 전환대출의 최고 금리 2.9% 대상 대출잔액 합계에 대한 정보를 찾을 수 없습니다.
+eval_q016,doc_plus_calc,wrong_answer;calc_mismatch,"2022년 학기와 2021년 같은 학기의 취업후상환학자금_생활비 대출금액을 비교한 결과, 대출금액은 약 16.47% 증가했습니다. 따라서, 취업후상환학자금_생활비 대출금액은 전년 같은 학기보다 16.47% 늘었습니다. citations: [""R0170"", ""R0171""], [""R0168"", ""R0169""] final_value: -16.47 answer_text: 2022년 학기와 2021년 같은 학기의 취업후상환학자금_생활비 대출금액을 비교한 결과, 대출금액은 약 16.47% 증가했습니다."

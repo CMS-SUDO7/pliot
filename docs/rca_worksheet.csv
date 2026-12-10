@@ -1,0 +1,244 @@
+﻿question_id,split,qtype,flags,question,expected,evidence_ids,final_value,trace,answer_text,root_cause,evidence_step,explanation,analyst
+dev_q001,dev,document_fact,wrong_answer,2025년 1월 납입분부터 청년도약계좌의 월 최대 기여금은 몇 원으로 늘어나는가?,33000,D06#p001,(보류),"[2] 모델→search_docs
+[3] search_docs {""query"": ""2025년 1월 청년도약계좌 월 최대 기여금"", ""k"": 3} => [""D06#c001"", ""D06#c005"", ""D06#c002""]
+[4] 모델→answer
+[5] 답 보류 인용=[]",청년도약계좌의 월 최대 기여금은 2025년 1월 납입분부터 기존의 2만 4천 원에서 3만 3천 원으로 증가합니다. 参考资料：D06#c001 final_value是33000,,,,
+dev_q003,dev,document_fact,wrong_answer,2023년 3월 출시된 소액생계비대출에서 자금용처 증빙 없이 처음 받을 수 있는 대출금액은 몇 원인가?,500000,D09#p001,(보류),"[2] 모델→answer
+[3] 답 보류 인용=[]",,,,,
+dev_q004,dev,document_fact,wrong_answer,2020년 8월 특례보증 시행 이후 햇살론youth의 1인당 평균 공급금액은 몇 원인가?,4500000,D05#p002,(보류),"[2] 모델→query_table
+[3] query_table NO_ROWS {""filters"": {""loan_term"": ""202008"", ""product"": ""햇살론youth""}, ""columns"": [""loan_amount_won""]} => null
+[4] 모델→search_docs
+[5] search_docs {""query"": ""2020년 8월 특례보증 햇살론youth""} => [""D05#c004"", ""D05#c001"", ""D05#c002"", ""D05#c003""]
+[6] 모델→answer
+[7] 답 보류 인용=[]","quiry_table 함수를 통해 2020년 8월 특례보증 햇살론youth의 1인당 평균 공급금액을 찾을 수 없었습니다. 그러나 문서에서 1인당 평균 공급금액이 2020년 8월 특례보증 시행 전 3.0백만원, 시행 후 4.5백만원으로 증가한 것을 확인할 수 있습니다. 이는 50% 증가한 것으로 추정됩니다. 따라서 2020년 8월 특례보증 햇살론youth의 1인당 평균 공급금액은 4500원입니다. answer_text: 2020년 8월 특례보증이 시행된 후 햇살론youth의 1인당 평균 공급금액은 4.5백만원으로, 이는 시행 전...",,,,
+dev_q005,dev,document_fact,wrong_answer,2024년 10월 발표된 방안에서 햇살론뱅크 이용자에게 지원하는 분할상환 기간은 최장 몇 년인가?,10,D10#p001,(보류),"[2] 모델→search_docs
+[3] search_docs {""query"": ""2024년 10월, 햇살론뱅크, 분할상환 기간""} => [""D10#c001"", ""D03#c009"", ""D10#c009"", ""D10#c002""]
+[4] 모델→answer
+[5] 답 보류 인용=[]","분석한 결과, 2024년 10월 발표된 방안에서 햇살론뱅크 이용자에게 지원하는 분할상환 기간은 최장 10년입니다. cilations: [""D10#c001""] answer_text: 2024년 10월 발표된 정부 방안에 따르면, 햇살론뱅크 이용자에게는 최장 10년의 분할상환 기간이 지원됩니다.",,,,
+dev_q006,dev,document_fact,wrong_answer,2026년 3월 발표에서 34세 이하 자영업자의 미소금융 운영자금 대출 한도는 최대 몇 원으로 확대되었는가?,30000000,D07#p001,(보류),"[2] 모델→search_docs
+[3] search_docs {""query"": ""2026년 3월 발표 미소금융 운영자금 대출 한도 34세 이하 자영업자"", ""k"": 3} => [""D07#c002"", ""D07#c001"", ""D07#c004""]
+[4] 모델→search_docs
+[5] search_docs {""k"": 3, ""query"": ""2026년 3월 발표 미소금융 운영자금 대출 한도 34세 이하 자영업자 확대 3000만 원""} => [""D07#c002"", ""D07#c001"", ""D07#c004""]
+[6] 모델→answer
+[7] 답 보류 인용=[]",nquinalta 다음은 찾은 정보입니다: - 34세 이하 자영업자는 기존 미소금융 운영자금의 대출 한도를 2000만 원에서 최대 3000만 원으로 확대되었다. 따라서 2026년 3월 발표에서 34세 이하 자영업자의 미소금융 운영자금 대출 한도는 최대 3000만 원으로 확대되었습니다. citations: D07#c002 answer_text: 2026년 3월 발표에 따르면 34세 이하 자영업자의 미소금융 운영자금 대출 한도는 기존 2000만 원에서 최대 3000만 원으로 확대되었다. final_value: 30000000 ab...,,,,
+dev_q007,dev,document_fact,wrong_answer,2025년 2월 발표에서 햇살론 유스 공급액은 몇 원으로 확대되었는가?,300000000000,D08#p001,(보류),"[2] 모델→search_docs
+[3] search_docs {""query"": ""2025년 2월 햇살론 유스 공급액 확대"", ""k"": 3} => [""D08#c003"", ""D04#c001"", ""D05#c001""]
+[4] 모델→answer
+[5] 답 보류 인용=[]","론문에 따르면, 2025년 2월 발표에서 햇살론 유스 공급액은 2000억 원에서 3000억 원으로 확대되었다. 参考资料：D08#c003，提及了2025年2月的政策，其中提到“特别是，针对青年的‘阳光贷款青年版’的供应额度也从2000亿元增加到3000亿元。” 最终答案：3000억 원 ationale: D08#c003",,,,
+dev_q008,dev,document_fact,wrong_answer,2024년 10월 발표된 방안에 따르면 채무자에 대한 추심횟수는 7일에 몇 회로 제한되는가?,7,D10#p001,(보류),"[2] 모델→search_docs
+[3] search_docs {""query"": ""2024년 10월, 추심 횟수, 7일""} => [""D10#c006"", ""D06#c001"", ""D10#c004"", ""D06#c002""]
+[4] 모델→answer
+[5] 답 보류 인용=[]",".chomp {""name"": ""search_docs"", ""arguments"": {""query"":""2024년 10월, 추심 횟수, 7일""}} </tool_call>",,,,
+dev_q009,dev,table_lookup,wrong_answer,학자금대출 잔액 표에서 은행대출보증_등록금 2009년 1학기 대출의 금리는 몇 %인가?,7.3,R0190,(보류),"[2] 모델→query_table
+[3] query_table NO_ROWS {""filters"": {""loan_term"": ""1학기"", ""loan_year"": 2009, ""product"": ""은행대출보증_등록금""}, ""columns"": [""rate_pct""]} => null
+[4] 모델→answer
+[5] 답 보류 인용=[]",2009년 1학기 은행대출보증_등록금에 대한 금리 정보가 제공된 데이터에서 찾을 수 없습니다.,,,,
+dev_q010,dev,table_lookup,wrong_answer,학자금대출 잔액 표에서 일반상환학자금_WEST연수비 2025년 1학기 대출잔액은 몇 원인가?,3303720,R0093,(보류),"[2] 모델→query_table
+[3] query_table NO_ROWS {""filters"": {""loan_term"": ""1학기"", ""loan_year"": 2025, ""product"": ""일반상환학자금_WEST연수비""}, ""columns"": [""balance_won""]} => null
+[4] 모델→answer
+[5] 답 보류 인용=[]",2025년 1학기 일반상환학자금_WEST연수비에 대한 대출잔액 정보가 제공된 데이터에서 찾을 수 없습니다.,,,,
+dev_q011,dev,table_lookup,wrong_answer,학자금대출 잔액 표에서 일반상환학자금_등록금 2012년 3학기 대출금액은 몇 원인가?,2560000,R0008,(보류),"[2] 모델→query_table
+[3] query_table NO_ROWS {""filters"": {""loan_term"": ""3학기"", ""loan_year"": 2012, ""product"": ""일반상환학자금_등록금""}, ""columns"": [""loan_amount_won""]} => null
+[4] 모델→answer
+[5] 답 보류 인용=[]",2012년 3학기 일반상환학자금_등록금에 대한 대출금액 정보가 표에 없습니다.,,,,
+dev_q012,dev,table_lookup,wrong_answer,학자금대출 잔액 표에서 한국장학재단 일반전환대출 2022년 2학기 대출잔액은 몇 원인가?,31692639230,R0104,(보류),"[2] 모델→query_table
+[3] query_table NO_ROWS {""filters"": {""loan_term"": ""2학기"", ""loan_year"": 2022, ""product"": ""한국장학재단 일반전환대출""}, ""columns"": [""balance_won""]} => null
+[4] 모델→answer
+[5] 답 보류 인용=[]",2022년 2학기 한국장학재단 일반전환대출의 대출잔액 정보가 제공된 표에서 찾을 수 없습니다.,,,,
+dev_q013,dev,table_lookup,wrong_answer,학자금대출 잔액 표에서 일반상환학자금_생활비 2017년 2학기 대출의 금리는 몇 %인가?,2.25,R0053,(보류),"[2] 모델→query_table
+[3] query_table NO_ROWS {""filters"": {""loan_term"": ""2학기"", ""loan_year"": 2017, ""product"": ""일반상환학자금_생활비""}, ""columns"": [""rate_pct""]} => null
+[4] 모델→answer
+[5] 답 보류 인용=[]",2017년 2학기 일반상환학자금_생활비에 대한 금리 정보가 제공된 데이터에서 찾을 수 없습니다.,,,,
+dev_q014,dev,table_lookup,wrong_answer,학자금대출 잔액 표에서 은행대출보증_생활비 2006년 2학기 대출금액은 몇 원인가?,1027740,R0191,(보류),"[2] 모델→query_table
+[3] query_table NO_ROWS {""filters"": {""loan_term"": ""2학기"", ""loan_year"": 2006, ""product"": ""은행대출보증_생활비""}, ""columns"": [""loan_amount_won""]} => null
+[4] 모델→answer
+[5] 답 보류 인용=[]",2006년 2학기 은행대출보증_생활비 상품에 대한 대출금액 정보가 표에 없습니다.,,,,
+dev_q015,dev,table_lookup,wrong_answer,학자금대출 잔액 표에서 취업후상환학자금_등록금 2019년 2학기 대출잔액은 몇 원인가?,93174416360,R0132,(보류),"[2] 모델→query_table
+[3] query_table NO_ROWS {""filters"": {""loan_term"": ""2학기"", ""loan_year"": 2019, ""product"": ""취업후상환학자금_등록금""}, ""columns"": [""balance_won""]} => null
+[4] 모델→answer
+[5] 답 보류 인용=[]",2019년 2학기 취업후상환학자금_등록금에 대한 대출잔액 정보가 제공된 데이터에서 찾을 수 없습니다.,,,,
+dev_q016,dev,table_lookup,wrong_answer,학자금대출 잔액 표에서 한국장학재단 든든전환대출 2015년 1학기 대출금액은 몇 억원인가?,207.69,R0179,20769442517,"[2] 모델→query_table
+[3] query_table {""filters"": {""product"": ""한국장학재단 든든전환대출""}, ""columns"": [""loan_amount_won"", ""loan_year"", ""loan_term""]} => [""R0178"", ""R0179""]
+[4] 모델→query_table
+[5] query_table {""columns"": [""loan_amount_won""], ""filters"": {""loan_term"": 1, ""loan_year"": 2015, ""product"": ""한국장학재단 든든전환대출""}} => [""R0179""]
+[6] 모델→answer
+[7] 답 값=20769442517 인용=['R0179']",2015년 1학기 한국장학재단 든든전환대출의 대출금액은 20769442517원입니다.,,,,
+dev_q017,dev,table_calc,wrong_answer;calc_mismatch,학자금대출 잔액 표에서 취업후상환학자금_생활비 2025년 2학기 대출잔액은 2025년 1학기보다 몇 원 많은가?,20092328493,R0177 R0176,(보류),"[2] 모델→query_table,query_table
+[3] query_table NO_ROWS {""filters"": {""loan_term"": ""2학기"", ""loan_year"": 2025, ""product"": ""취업후상환학자금_생활비""}, ""columns"": [""balance_won""]} => null
+[4] query_table NO_ROWS {""filters"": {""loan_term"": ""1학기"", ""loan_year"": 2025, ""product"": ""취업후상환학자금_생활비""}, ""columns"": [""balance_won""]} => null
+[5] 모델→calculate
+[6] calculate BAD_VALUES {""op"": ""diff"", ""values"": [null, null]} => null
+[7] 모델→answer
+[8] 답 보류 인용=[]",2025년 2학기와 1학기의 취업후상환학자금_생활비 대출잔액 데이터가 없습니다.,,,,
+dev_q018,dev,table_calc,wrong_answer;not_grounded;citation_invalid;calc_mismatch,학자금대출 잔액 표에서 학점은행제 학습자 학자금대출 전체 행의 대출잔액 합계는 몇 원인가?,35815916508,R0095 R0096 R0097 R0098,39878003549,"[2] 모델→query_table
+[3] query_table {""filters"": {""product"": ""학점은행제 학습자 학자금대출""}, ""columns"": [""loan_amount_won""]} => [""R0095"", ""R0096"", ""R0097"", ""R0098""]
+[4] 모델→calculate
+[5] calculate {""values"": [9099008079, 9354175700, 10950675800, 10474143970], ""op"": ""sum""} => {""value"": 39878003549.0, ""op"": ""sum"", ""inputs"": [9099008079.0, 9354175700.0, ...
+[6] 모델→answer
+[7] 답 값=39878003549 인용=['D001#c095', 'D001#c096', 'D001#c097', 'D001#c098']",학점은행제 학습자 학자금대출 전체 행의 대출잔액 합계는 39878003549원입니다.,,,,
+dev_q019,dev,table_calc,wrong_answer;calc_mismatch,학자금대출 잔액 표에서 일반상환학자금_WEST연수비 1학기 대출금액은 2018년에서 2019년 사이 몇 % 변했는가?,49.326616,R0083 R0085,(보류),"[2] 모델→query_table
+[3] query_table NO_ROWS {""filters"": {""loan_term"": ""1학기"", ""product"": ""일반상환학자금_WEST연수비""}, ""columns"": [""loan_amount_won"", ""base_ym""]} => null
+[4] 모델→search_docs
+[5] search_docs {""query"": ""일반상환학자금_WEST연수비 1학기""} => [""D01#c001"", ""D03#c002"", ""D02#c003"", ""D03#c001""]
+[6] 모델→search_docs
+[7] search_docs {""query"": ""일반상환학자금_WEST연수비 1학기 2018년 2019년 대출금액"", ""k"": 5} => [""D02#c003"", ""D01#c001"", ""D03#c008"", ""D03#c009"", ""D03#c002""]
+[8] 모델→answer
+[9] 답 보류 인용=[]",2018년과 2019년의 일반상환학자금_WEST연수비 1학기 대출금액 정보를 찾을 수 없어 변동률을 계산할 수 없습니다.,,,,
+dev_q020,dev,table_calc,wrong_answer;calc_mismatch,학자금대출 잔액 표에서 한국장학재단 일반전환대출 2014년 2학기와 2015년 1학기 대출금액 합계는 몇 억원인가?,3356.27,R0099 R0100,(보류),"[2] 모델→query_table,query_table
+[3] query_table NO_ROWS {""filters"": {""loan_term"": ""2학기"", ""loan_year"": 2014, ""product"": ""한국장학재단 일반전환대출""}, ""columns"": [""loan_amount_w... => null
+[4] query_table NO_ROWS {""filters"": {""loan_term"": ""1학기"", ""loan_year"": 2015, ""product"": ""한국장학재단 일반전환대출""}, ""columns"": [""loan_amount_w... => null
+[5] 모델→calculate
+[6] calculate BAD_VALUES {""op"": ""sum"", ""values"": []} => null
+[7] 모델→answer
+[8] 답 보류 인용=[]",2014년 2학기와 2015년 1학기 한국장학재단 일반전환대출의 대출금액 데이터가 표에 없습니다.,,,,
+dev_q021,dev,table_calc,wrong_answer;calc_mismatch,학자금대출 잔액 표에서 일반상환학자금_생활비 2024년 2학기 대출잔액은 2024년 1학기보다 몇 원 많은가?,11629420404,R0067 R0066,(보류),"[2] 모델→query_table,query_table
+[3] query_table NO_ROWS {""filters"": {""loan_term"": ""2학기"", ""loan_year"": 2024, ""product"": ""일반상환학자금_생활비""}, ""columns"": [""balance_won""]} => null
+[4] query_table NO_ROWS {""filters"": {""loan_term"": ""1학기"", ""loan_year"": 2024, ""product"": ""일반상환학자금_생활비""}, ""columns"": [""balance_won""]} => null
+[5] 모델→answer
+[6] 답 보류 인용=[]",abstained: true final_value: null citations: [] 조회한 결과 2024년 1학기와 2학기의 일반상환학자금_생활비 대출잔액이 모두 존재하지 않습니다.,,,,
+dev_q022,dev,table_calc,wrong_answer;calc_mismatch,학자금대출 잔액 표에서 2025년 1학기 취업후상환학자금_생활비 대출금액은 같은 학기 일반상환학자금_생활비 대출금액의 몇 배인가?,1.102312,R0176 R0068,(보류),"[2] 모델→query_table,query_table
+[3] query_table NO_ROWS {""filters"": {""loan_term"": ""1학기"", ""loan_year"": 2025, ""product"": ""취업후상환학자금_생활비""}, ""columns"": [""loan_amount_wo... => null
+[4] query_table NO_ROWS {""filters"": {""loan_term"": ""1학기"", ""loan_year"": 2025, ""product"": ""일반상환학자금_생활비""}, ""columns"": [""loan_amount_won""]} => null
+[5] 모델→answer
+[6] 답 보류 인용=[]",2025년 1학기 취업후상환학자금_생활비 또는 일반상환학자금_생활비의 대출금액 정보가 없어 답변할 수 없습니다.,,,,
+dev_q023,dev,table_calc,not_grounded;citation_invalid,학자금대출 잔액 표에서 일반상환학자금_등록금 금리는 2009년 2학기에서 2013년 1학기 사이 몇 % 변했는가?,-50,R0001 R0009,-50,"[2] 모델→query_table
+[3] query_table {""filters"": {""loan_year"": [2009, 2013], ""product"": ""일반상환학자금_등록금""}, ""columns"": [""rate_pct""]} => [""R0001"", ""R0009"", ""R0010"", ""R0011""]
+[4] 모델→calculate
+[5] calculate {""op"": ""pct_change"", ""values"": [5.8, 2.9]} => {""value"": -50.0, ""op"": ""pct_change"", ""inputs"": [5.8, 2.9]}
+[6] 모델→answer
+[7] 답 값=-50 인용=['D01#c001', 'D01#c002', 'D01#c003', 'D01#c004']",2009년 2학기의 금리 5.8%에서 2013년 1학기의 금리 2.9%로 변했을 때 금리는 -50.0% 감소했습니다.,,,,
+dev_q024,dev,table_calc,wrong_answer;calc_mismatch,학자금대출 잔액 표에서 은행대출보증_등록금생활비 2009년 대출 행의 대출잔액 합계는 몇 원인가?,1040542278,R0205 R0206,2297088953,"[2] 모델→query_table
+[3] query_table {""filters"": {""product"": ""은행대출보증_등록금생활비""}, ""columns"": [""loan_amount_won"", ""balance_won""], ""loan_year"": 2009} => [""R0197"", ""R0198"", ""R0199"", ""R0200"", ""R0201"", ""R0202"", ""R0203"", ""R0204"", ""R02...
+[4] 모델→calculate
+[5] calculate {""op"": ""sum"", ""values"": [45964, 16878869, 37858097, 166441541, 193216091, 429909460, 322187, 411874466, 103... => {""value"": 2297088953.0, ""op"": ""sum"", ""inputs"": [45964.0, 16878869.0, 37858097...
+[6] 모델→answer
+[7] 답 값=2297088953 인용=['R0197', 'R0198', 'R0199', 'R0200', 'R0201', 'R0202', 'R0203', 'R0204', 'R0205', 'R0206']",2009년 은행대출보증_등록금생활비 상품의 대출잔액 합계는 2297088953원입니다.,,,,
+dev_q025,dev,doc_plus_calc,wrong_answer;calc_mismatch,제3차 저금리 전환대출 대상 기간의 첫 학기와 마지막 학기 사이 일반상환학자금_등록금 대출금액은 몇 % 변했는가?,561.458163,D01#p001 D02#p001 R0001 R0007,(보류),"[2] 모델→query_table,search_docs
+[3] query_table {""filters"": {""loan_year"": 2015, ""product"": ""일반상환학자금_등록금""}, ""columns"": [""loan_amount_won"", ""loan_term""]} => [""R0014"", ""R0015""]
+[4] search_docs {""query"": ""제3차 저금리 전환대출 대상 기간""} => [""D01#c002"", ""D01#c001"", ""D02#c003"", ""D07#c001""]
+[5] 모델→answer
+[6] 답 보류 인용=[]","먼저, 2015년 제3차 저금리 전환대출의 첫 학기와 마지막 학기 대출금액을 확인하겠습니다. 첫 학기 대출금액은 7,906,563,459원이고, 마지막 학기 대출금액은 6,580,740,422원입니다. 이 두 값 사이의 변동률을 계산해보겠습니다. 1. 첫 학기 대출금액: 7,906,563,459원 2. 마지막 학기 대출금액: 6,580,740,422원 변동률 = (6,580,740,422 - 7,906,563,459) / 7,906,563,459 * 100 = -17.24% 따라서, 제3차 저금리 전환대출 대상 기간의 첫 학기...",,,,
+dev_q026,dev,doc_plus_calc,wrong_answer;calc_mismatch,2026학년도 보도자료가 말한 '6년 연속 1.7%' 기간 가운데 학자금대출 잔액 표에 있는 해들의 일반상환학자금_등록금 1학기 대출금액 평균은 몇 억원인가?,3240.866,D03#p001 R0026 R0028 R0030 R0032 R0035,(보류),"[2] 모델→search_docs
+[3] search_docs {""query"": ""6년 연속 1.7%"", ""k"": 6} => [""D03#c001"", ""D01#c001"", ""D01#c004"", ""D03#c007"", ""D02#c002"", ""D01#c002""]
+[4] 모델→query_table
+[5] query_table NO_ROWS {""columns"": [""loan_amount_won""], ""filters"": {""loan_term"": ""1학기"", ""loan_year"": 2026, ""product"": ""일반상환학자금_등록금""}} => null
+[6] 모델→answer
+[7] 답 보류 인용=[]",2026학년도 1학기 일반상환학자금_등록금 조건에 맞는 행을 찾을 수 없습니다.,,,,
+dev_q027,dev,doc_plus_calc,wrong_answer;not_grounded;citation_invalid;calc_mismatch,제3차 저금리 전환대출 대상 금리 범위의 최저 금리가 적용된 일반상환학자금_등록금 행들의 대출잔액 합계는 몇 원인가?,5214331609,D02#p001 R0006 R0007 R0008,532195598329,"[2] 모델→query_table
+[3] query_table {""filters"": {""rate_pct"": [""<"", 2]}, ""columns"": [""loan_amount_won""]} => [""R0024"", ""R0058"", ""R0133"", ""R0166""]
+[4] 모델→calculate
+[5] calculate {""op"": ""sum"", ""values"": [196098696545, 51115650000, 151016411916, 133964839868]} => {""value"": 532195598329.0, ""op"": ""sum"", ""inputs"": [196098696545.0, 51115650000...
+[6] 모델→answer
+[7] 답 값=532195598329 인용=['D001#c024', 'D001#c058', 'D001#c133', 'D001#c166']",제3차 저금리 전환대출 대상 금리 범위의 최저 금리가 적용된 일반상환학자금_등록금 행들의 대출잔액 합계는 532195598329원입니다.,,,,
+dev_q029,dev,doc_plus_calc,wrong_answer;calc_mismatch,2024학년도 학자금대출 금리와 같은 금리가 처음 적용된 해의 일반상환학자금_생활비 1·2학기 대출금액 합계는 몇 억원인가?,1103.86,D01#p001 D02#p001 R0060 R0061,326911300000,"[2] 모델→query_table,query_table
+[3] query_table {""filters"": {""loan_year"": 2024, ""product"": ""일반상환학자금_생활비""}, ""columns"": [""loan_amount_won"", ""rate_pct""]} => [""R0066"", ""R0067""]
+[4] query_table NO_ROWS {""filters"": {""loan_year"": 2005, ""product"": ""일반상환학자금_등록금""}, ""columns"": [""loan_amount_won""]} => null
+[5] 모델→calculate,search_docs
+[6] calculate {""values"": [161164600000, 165746700000], ""op"": ""sum""} => {""value"": 326911300000.0, ""op"": ""sum"", ""inputs"": [161164600000.0, 16574670000...
+[7] search_docs {""query"": ""2005년 일반상환학자금_등록금 금리""} => [""D01#c001"", ""D03#c002"", ""D03#c007"", ""D02#c003""]
+[8] 모델→answer
+[9] 답 값=326911300000 인용=['D01#c001', 'D01#c001']","2024학년도 학자금대출의 금리는 1.7%로 동결되었으며, 같은 금리가 처음 적용된 해인 2005년 일반상환학자금_생활비 1·2학기 대출금액 합계는 326911300000원입니다.",,,,
+dev_q030,dev,doc_plus_calc,wrong_answer;calc_mismatch,'6년 연속 1.7%' 동결의 첫해 2학기 대비 2025년 2학기 취업후상환학자금_등록금 대출금액은 몇 % 늘었는가?,43.19246,D03#p001 R0136 R0144,(보류),"[2] 모델→query_table,query_table
+[3] query_table NO_ROWS {""filters"": {""loan_term"": ""2학기"", ""loan_year"": 2025, ""product"": ""취업후상환학자금_등록금""}, ""columns"": [""loan_amount_wo... => null
+[4] query_table NO_ROWS {""filters"": {""loan_term"": ""2학기"", ""loan_year"": 2019, ""product"": ""취업후상환학자금_등록금""}, ""columns"": [""loan_amount_wo... => null
+[5] 모델→answer
+[6] 답 보류 인용=[]",abstained: true final_value: null citations: [] 근거가 충분하지 않아 답변을 보류합니다.,,,,
+dev_q031,dev,doc_plus_calc,wrong_answer;not_grounded;citation_invalid;calc_mismatch,생활비대출 연간 한도가 확대되기 직전 해의 일반상환학자금_생활비 1·2학기 대출잔액 평균은 몇 원인가?,91044925857.5,D01#p001 D02#p001 R0064 R0065,51288344355,"[2] 모델→query_table
+[3] query_table {""filters"": {""loan_year"": 2022, ""product"": ""일반상환학자금_생활비""}, ""columns"": [""balance_won""]} => [""R0062"", ""R0063""]
+[4] 모델→calculate
+[5] calculate {""op"": ""mean"", ""values"": [50256371982, 52320316728]} => {""value"": 51288344355.0, ""op"": ""mean"", ""inputs"": [50256371982.0, 52320316728.0]}
+[6] 모델→answer
+[7] 답 값=51288344355 인용=['D01#c001', 'D01#c002']",2022년 일반상환학자금_생활비 1·2학기 대출잔액 평균은 51288344355원입니다.,,,,
+dev_q032,dev,doc_plus_calc,wrong_answer;calc_mismatch,"저소득 사회초년생의 학자금대출 상환기준소득을 2679만 원으로 인상한 해의 1학기에, 일반상환학자금_등록금 대출금액은 같은 학기 취업후상환학자금_등록금 대출금액의 몇 배인가?",2.230812,D01#p001 D02#p001 R0032 R0141,(보류),"[2] 모델→query_table
+[3] query_table NO_ROWS {""filters"": {""loan_term"": ""1학기"", ""product"": [""일반상환학자금_등록금"", ""취업후상환학자금_등록금""]}, ""columns"": [""loan_amount_won""]} => null
+[4] 모델→search_docs
+[5] search_docs {""query"": ""2679만 원"", ""k"": 5} => [""D02#c001"", ""D02#c003"", ""D01#c001"", ""D06#c003"", ""D06#c004""]
+[6] 모델→search_docs
+[7] search_docs {""k"": 5, ""query"": ""2024 학자금 대출 상환기준소득 2679만 원""} => [""D01#c001"", ""D02#c003"", ""D02#c001"", ""D03#c008"", ""D01#c002""]
+[8] 모델→query_table
+[9] query_table NO_ROWS {""columns"": [""loan_amount_won""], ""filters"": {""loan_term"": ""1학기"", ""product"": [""일반상환학자금_등록금"", ""취업후상환학자금_등록금""]}} => null
+[10] 모델→answer
+[11] 답 보류 인용=[]",2024년 1학기 일반상환학자금_등록금과 취업후상환학자금_등록금의 대출금액 정보가 제공되지 않아 답변을 보류합니다.,,,,
+dev_q033,dev,no_evidence,wrong_answer;not_grounded,2026년 청년도약계좌 사업 예산은 얼마인가?,(보류),,347000000000,"[2] 모델→search_docs
+[3] search_docs {""query"": ""2026년 청년도약계좌 예산""} => [""D06#c005"", ""D06#c001"", ""D06#c002"", ""D06#c007""]
+[4] 모델→answer
+[5] 답 값=347000000000 인용=['D06#c005']","2025년도 청년도약계좌 사업 예산은 3,470억 원입니다.",,,,
+eval_q002,eval,document_fact,wrong_answer,2024년 10월 말부터 햇살론유스를 이용할 수 있게 된 저소득 청년사업자의 연소득 기준은 몇 원 이하인가?,35000000,D04#p001,(보류),"[2] 모델→search_docs
+[3] search_docs {""query"": ""2024년 10월 말 햇살론유스 저소득 청년사업자 연소득 기준""} => [""D04#c001"", ""D04#c002"", ""D04#c003"", ""D10#c002""]
+[4] 모델→answer
+[5] 답 보류 인용=[]","quiry_text에 따르면, 2024년 10월 말부터 햇살론유스를 이용할 수 있게 된 저소득 청년사업자의 연소득 기준은 3500만 원 이하입니다. citations: [""D04#c002"", ""D10#c002""] answer_text: ""2024년 10월 말부터 햇살론유스를 이용할 수 있게 된 저소득 청년사업자의 연소득 기준은 3500만 원 이하입니다."" final_value: 35000000 citations: [""D04#c002"", ""D10#c002""]",,,,
+eval_q003,eval,document_fact,wrong_answer,2025년 2월 발표에 따르면 정부가 확대한 올해 정책서민금융 공급 규모는 몇 원인가?,11800000000000,D08#p001,1180000000000,"[2] 모델→search_docs
+[3] search_docs {""k"": 1, ""query"": ""2025년 2월, 정부가 확대한 올해 정책서민금융 공급 규모""} => [""D08#c001""]
+[4] 모델→calculate
+[5] calculate {""op"": ""sum"", ""values"": [1180000000000]} => {""value"": 1180000000000.0, ""op"": ""sum"", ""inputs"": [1180000000000.0]}
+[6] 모델→answer
+[7] 답 값=1180000000000 인용=['D08#c001']","2025년 2월 발표에 따르면, 정부가 확대한 올해 정책서민금융 공급 규모는 1180000000000원입니다.",,,,
+eval_q004,eval,document_fact,wrong_answer,2026학년도 1학기 학자금대출 신청은 언제까지 할 수 있는가?,5월 20일;2026-05-20,D03#p001,(보류),"[2] 모델→search_docs
+[3] search_docs {""query"": ""2026학년도 1학기 학자금대출 신청 마감""} => [""D03#c002"", ""D03#c001"", ""D03#c005"", ""D03#c004""]
+[4] 모델→answer
+[5] 답 보류 인용=[]","2026학년도 1학기 학자금대출 신청은 1월 5일부터 가능하며, 5월 20일까지 신청이 가능합니다. cilations: [""D03#c002"", ""D03#c001"", ""D03#c005"", ""D03#c004""] answer_text: 2026학년도 1학기 학자금대출 신청은 1월 5일부터 시작되며, 5월 20일까지 신청이 가능합니다. 이는 여러 문서에서 확인할 수 있습니다.",,,,
+eval_q005,eval,table_lookup,wrong_answer,학자금대출 잔액 표에서 취업후상환학자금_생활비 2025년 2학기 대출의 대출잔액은 몇 원인가?,239963918602,R0177,(보류),"[2] 모델→query_table
+[3] query_table NO_ROWS {""filters"": {""loan_term"": ""2학기"", ""loan_year"": 2025, ""product"": ""취업후상환학자금_생활비""}, ""columns"": [""loan_amount_wo... => null
+[4] 모델→answer
+[5] 답 보류 인용=[]",2025년 2학기 취업후상환학자금_생활비에 대한 대출잔액 정보가 제공된 데이터에서 찾을 수 없습니다.,,,,
+eval_q006,eval,table_lookup,wrong_answer,학자금대출 잔액 표에서 학점은행제 학습자 학자금대출 2024년 1학기 대출금액은 몇 원인가?,9099008079,R0095,(보류),"[2] 모델→query_table
+[3] query_table NO_ROWS {""filters"": {""loan_term"": ""1학기"", ""loan_year"": 2024, ""product"": ""학점은행제 학습자 학자금대출""}, ""columns"": [""loan_amount... => null
+[4] 모델→answer
+[5] 답 보류 인용=[]",2024년 1학기 학점은행제 학습자 학자금대출 정보가 표에 없습니다.,,,,
+eval_q007,eval,table_lookup,wrong_answer;not_grounded;citation_invalid,학자금대출 잔액 표에서 일반상환학자금_등록금생활비 2010년 1학기 대출금액은 몇 억원인가?,56.22,R0071,562,"[2] 모델→query_table
+[3] query_table {""filters"": {""loan_term"": ""1"", ""loan_year"": 2010, ""product"": ""일반상환학자금_등록금생활비""}, ""columns"": [""loan_amount_wo... => [""R0071""]
+[4] 모델→answer
+[5] 답 값=562 인용=['D01#c001', 'R0071']",2010년 1학기 일반상환학자금_등록금생활비의 대출금액은 562억원입니다.,,,,
+eval_q008,eval,table_lookup,wrong_answer,학자금대출 잔액 표에서 취업후상환학자금_등록금 2010년 2학기 대출 가운데 대출금액이 더 큰 행의 금리는 몇 %인가?,5.2,R0111 R0112,(보류),"[2] 모델→query_table
+[3] query_table NO_ROWS {""filters"": {""loan_term"": ""2학기"", ""loan_year"": 2010, ""product"": ""취업후상환학자금_등록금""}, ""columns"": [""rate_pct""]} => null
+[4] 모델→answer
+[5] 답 보류 인용=[]",2010년 2학기 취업후상환학자금_등록금에 대한 대출 정보가 표에 없습니다.,,,,
+eval_q009,eval,table_calc,wrong_answer;calc_mismatch,학자금대출 잔액 표에서 일반상환학자금_등록금 1학기 대출금액은 2020년에서 2025년 사이 몇 % 증가했는가?,123.942586,R0024 R0035,(보류),"[2] 모델→query_table
+[3] query_table NO_ROWS {""filters"": {""loan_term"": ""1학기"", ""product"": ""일반상환학자금_등록금""}, ""columns"": [""loan_amount_won"", ""base_ym""]} => null
+[4] 모델→search_docs
+[5] search_docs {""query"": ""일반상환학자금_등록금 1학기 대출금액 2020년 2025년""} => [""D03#c002"", ""D03#c008"", ""D03#c007"", ""D03#c001""]
+[6] 모델→answer
+[7] 답 보류 인용=[]",2026学年的1学期学金贷款信息中没有提供2020年至2025年期间一般偿还学金贷款（注册费）1学期贷款金额的具体数据，因此无法计算出贷款金额的增长率。,,,,
+eval_q010,eval,table_calc,wrong_answer;calc_mismatch,학자금대출 잔액 표에서 은행대출보증_생활비 상품 전체 행의 평균 금리는 몇 %인가?,7.14,R0191 R0192 R0193 R0194 R0195 R0196,(보류),"[2] 모델→query_table
+[3] query_table {""filters"": {}, ""columns"": [""rate_pct""]} => [""R0001"", ""R0002"", ""R0003"", ""R0004"", ""R0005"", ""R0006"", ""R0007"", ""R0008"", ""R00...
+[4] 모델→answer
+[5] 답 보류 인용=[]",,,,,
+eval_q011,eval,table_calc,wrong_answer;calc_mismatch,학자금대출 잔액 표에서 2025년 1학기 일반상환학자금_등록금 대출금액은 같은 학기 취업후상환학자금_등록금 대출금액의 몇 배인가?,2.38643,R0035 R0143,(보류),"[2] 모델→query_table,query_table
+[3] query_table NO_ROWS {""filters"": {""loan_term"": ""1학기"", ""loan_year"": 2025, ""product"": ""일반상환학자금_등록금""}, ""columns"": [""loan_amount_won""]} => null
+[4] query_table NO_ROWS {""filters"": {""loan_term"": ""1학기"", ""loan_year"": 2025, ""product"": ""취업후상환학자금_등록금""}, ""columns"": [""loan_amount_wo... => null
+[5] 모델→calculate
+[6] calculate BAD_VALUES {""op"": ""ratio"", ""values"": [null, null]} => null
+[7] 모델→answer
+[8] 답 보류 인용=[]",2025년 1학기 일반상환학자금_등록금과 취업후상환학자금_등록금의 대출금액 정보가 제공된 데이터에서 찾을 수 없습니다.,,,,
+eval_q012,eval,table_calc,wrong_answer;calc_mismatch,학자금대출 잔액 표에서 2010년 1학기 취업후상환학자금_등록금 대출금액을 모두 더하면 몇 원인가?,61613875170,R0109 R0110,(보류),"[2] 모델→query_table
+[3] query_table NO_ROWS {""filters"": {""loan_term"": ""1학기"", ""loan_year"": 2010, ""product"": ""취업후상환학자금_등록금""}, ""columns"": [""loan_amount_wo... => null
+[4] 모델→answer
+[5] 답 보류 인용=[]",2010년 1학기 취업후상환학자금_등록금의 대출금액은 표에 나타나지 않습니다.,,,,
+eval_q013,eval,doc_plus_calc,wrong_answer;calc_mismatch,2024년 시행된 제3차 저금리 전환대출의 대상 기간에 실행된 일반상환학자금_생활비 대출의 대출잔액 합계는 몇 원인가?,995362182,D01#p001 D02#p001 R0038 R0039 R0040 R0041 R0042 R0043,302038748514,"[2] 모델→search_docs
+[3] search_docs {""query"": ""2024 제3차 저금리 전환대출 대상 기간"", ""k"": 5} => [""D01#c002"", ""D01#c001"", ""D02#c003"", ""D01#c004"", ""D01#c003""]
+[4] 모델→query_table
+[5] query_table {""filters"": {""loan_year"": 2024, ""product"": ""일반상환학자금_생활비""}, ""columns"": [""loan_amount_won"", ""balance_won""]} => [""R0066"", ""R0067""]
+[6] 모델→calculate
+[7] calculate {""op"": ""sum"", ""values"": [145204664055, 156834084459]} => {""value"": 302038748514.0, ""op"": ""sum"", ""inputs"": [145204664055.0, 15683408445...
+[8] 모델→answer
+[9] 답 값=302038748514 인용=['D01#c002', 'D01#c001', 'D01#c003', 'D01#c004', 'D01#c003', 'R0066', 'R0067']","2024년 제3차 저금리 전환대출의 대상 기간에 실행된 일반상환학자금_생활비 대출의 대출잔액 합계는 30,203,874,8514원입니다.",,,,
+eval_q014,eval,doc_plus_calc,wrong_answer;calc_mismatch,2026학년도 1학기 보도자료가 말한 '6년 연속' 1.7% 금리의 첫해 1학기와 2025년 1학기 사이 취업후상환학자금_생활비 대출잔액 차이는 몇 원인가?,86269678063,D03#p001 R0176 R0168,(보류),"[2] 모델→query_table,query_table
+[3] query_table NO_ROWS {""filters"": {""loan_term"": ""생활비"", ""loan_year"": 2025, ""product"": ""취업후상환학자금_생활비""}, ""columns"": [""balance_won""]} => null
+[4] query_table NO_ROWS {""columns"": [""balance_won""], ""filters"": {""loan_term"": ""생활비"", ""loan_year"": 2026, ""product"": ""취업후상환학자금_생활비""}} => null
+[5] 모델→answer
+[6] 답 보류 인용=[]",2025년 1학기와 2026년 1학기 취업후상환학자금_생활비 대출잔액 데이터가 policy_table.csv에서 찾을 수 없습니다.,,,,
+eval_q015,eval,doc_plus_calc,wrong_answer;calc_mismatch,제3차 저금리 전환대출 대상 금리 범위의 최고 금리가 적용된 일반상환학자금 상품 행들의 대출잔액 합계는 몇 원인가?,1137107607,D02#p001 R0001 R0070,(보류),"[2] 모델→query_table
+[3] query_table NO_ROWS {""filters"": {""rate_pct"": 3.5}, ""columns"": [""loan_amount_won""]} => null
+[4] 모델→search_docs
+[5] search_docs {""query"": ""제3차 저금리 전환대출 최고 금리""} => [""D01#c002"", ""D01#c001"", ""D02#c003"", ""D01#c004""]
+[6] 모델→search_docs
+[7] search_docs {""query"": ""제3차 저금리 전환대출 최고 금리 2.9% 대상 대출잔액 합계""} => [""D01#c001"", ""D01#c002"", ""D02#c003"", ""D01#c004""]
+[8] 모델→answer
+[9] 답 보류 인용=[]",제3차 저금리 전환대출의 최고 금리 2.9% 대상 대출잔액 합계에 대한 정보를 찾을 수 없습니다.,,,,
+eval_q016,eval,doc_plus_calc,wrong_answer;calc_mismatch,"생활비대출 연간 한도가 400만 원으로 확대된 학기에, 취업후상환학자금_생활비 대출금액은 전년 같은 학기보다 몇 % 늘었는가?",21.062123,D01#p001 D02#p001 R0172 R0174,(보류),"[2] 모델→query_table,query_table
+[3] query_table {""filters"": {""loan_year"": 2022, ""product"": ""취업후상환학자금_생활비""}, ""columns"": [""loan_amount_won"", ""balance_won"", ""... => [""R0170"", ""R0171""]
+[4] query_table {""columns"": [""loan_amount_won"", ""balance_won"", ""rate_pct"", ""loan_term""], ""filters"": {""loan_year"": 2021, ""pr... => [""R0168"", ""R0169""]
+[5] 모델→calculate
+[6] calculate {""values"": [165996710605, 138651169064], ""op"": ""pct_change""} => {""value"": -16.473544229482055, ""op"": ""pct_change"", ""inputs"": [165996710605.0,...
+[7] 모델→answer
+[8] 답 보류 인용=[]","2022년 학기와 2021년 같은 학기의 취업후상환학자금_생활비 대출금액을 비교한 결과, 대출금액은 약 16.47% 증가했습니다. 따라서, 취업후상환학자금_생활비 대출금액은 전년 같은 학기보다 16.47% 늘었습니다. citations: [""R0170"", ""R0171""], [""R0168"", ""R0169""] final_value: -16.47 answer_text: 2022년 학기와 2021년 같은 학기의 취업후상환학자금_생활비 대출금액을 비교한 결과, 대출금액은 약 16.47% 증가했습니다.",,,,

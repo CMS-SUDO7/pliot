@@ -1,0 +1,21 @@
+{
+  "command": "python -m agent_eval --config configs/eval.yaml --run outputs/dry_run --gold data/eval/gold_dry_run.jsonl --output outputs/dry_run",
+  "config": "configs/eval.yaml",
+  "inputs": [
+    "configs/eval.yaml",
+    "outputs/dry_run/answers.jsonl",
+    "outputs/dry_run/traces/dry_run_q001.jsonl",
+    "outputs/dry_run/traces/dry_run_q002.jsonl",
+    "outputs/dry_run/traces/dry_run_q003.jsonl",
+    "outputs/dry_run/traces/dry_run_q004.jsonl",
+    "outputs/dry_run/traces/dry_run_q005.jsonl",
+    "data/eval/gold_dry_run.jsonl",
+    "data/kb/chunks.jsonl",
+    "data/kb/policy_table.csv"
+  ],
+  "outputs": [
+    "outputs/dry_run/eval_metrics.json",
+    "outputs/dry_run/failures.csv",
+    "outputs/dry_run/run_args_eval.json"
+  ]
+}
