@@ -33,9 +33,32 @@ class Tools:
         ix = joblib.load(kb / "index" / "tfidf.joblib")
         self.vectorizer, self.matrix, self.chunk_ids = ix["vectorizer"], ix["matrix"], ix["chunk_ids"]
         schema = json.loads((kb / "table_schema.json").read_text(encoding="utf-8"))["columns"]
+        self.schema = schema
         self.col_types = {c["name"]: c["type"] for c in schema}
         with open(kb / "policy_table.csv", encoding="utf-8") as f:
             self.rows = [self._typed(r) for r in csv.DictReader(f)]
+        # 열마다 표에 실제로 있는 값 (도구 설명과 NO_ROWS 안내에 쓴다)
+        self.col_values = {c: sorted({r[c] for r in self.rows}) for c in self.col_types}
+
+    def value_hint(self, col, limit=15):
+        """열 값의 형식 안내: 값 종류가 적으면 목록, 숫자 열이면 범위."""
+        vals = self.col_values.get(col, [])
+        if len(vals) <= limit:
+            return ", ".join(str(v) for v in vals)
+        if self.col_types.get(col) in ("integer", "number"):
+            return f"{vals[0]} ~ {vals[-1]} 사이 숫자"
+        return ", ".join(str(v) for v in vals[:limit]) + " 등"
+
+    def column_docs(self):
+        """도구 설명에 넣을 열 설명: 이름, 타입, 단위, 뜻, 값 형식 (table_schema.json 기반)."""
+        type_ko = {"string": "문자열", "integer": "정수", "number": "실수"}
+        lines = []
+        for c in self.schema:
+            name = c["name"]
+            unit = f", 단위 {c['unit']}" if c.get("unit") else ""
+            hint = "" if name == "row_id" else f" 값: {self.value_hint(name)}"
+            lines.append(f"- {name} ({type_ko.get(c['type'], c['type'])}{unit}): {c['description']}.{hint}")
+        return "\n".join(lines)
 
     def _typed(self, row):
         out = {}
@@ -86,7 +109,13 @@ class Tools:
             return _err(tc.UNKNOWN_COLUMN, f"없는 열: {unknown}")
         hits = [r for r in self.rows if all(self._match(r, c, cond) for c, cond in filters.items())]
         if not hits:
-            return _err(tc.NO_ROWS, f"조건에 맞는 행 없음: {filters}")
+            # 어느 조건 값이 표에 없는지 알려 주어 모델이 형식을 고쳐 다시 조회할 수 있게 한다
+            notes = []
+            for c, cond in filters.items():
+                if not any(self._match(r, c, cond) for r in self.rows):
+                    notes.append(f"{c}={cond!r}는 표에 없는 값. 가능한 값: {self.value_hint(c)}")
+            detail = "; ".join(notes) if notes else "각 조건 값은 표에 있으나 모두 함께 맞는 행이 없음"
+            return _err(tc.NO_ROWS, f"조건에 맞는 행 없음: {filters}. {detail}")
         cols = [c for c in columns if c != "row_id"]
         return _ok([{"row_id": r["row_id"], **{c: r[c] for c in cols}} for r in hits])
 
@@ -130,6 +159,11 @@ class Tools:
                     "calculate": tc.BAD_VALUES}[name]
         if not isinstance(args, dict):
             return _err(fallback, "인자는 객체여야 함")
+        allowed = set(tc.TOOL_CONTRACTS[name]["input"]["properties"])
+        extra = sorted(set(args) - allowed)
+        if extra:  # 명세에 없는 인자를 조용히 버리지 않고 오류로 알린다
+            hint = " 표 조건은 filters 객체 안에 넣는다" if name == "query_table" else ""
+            return _err(fallback, f"명세에 없는 인자 {extra}. 쓸 수 있는 인자: {sorted(allowed)}.{hint}")
         try:
             if name == "search_docs":
                 return self.search_docs(args.get("query", ""), args.get("k"))

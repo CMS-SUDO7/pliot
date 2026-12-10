@@ -138,13 +138,13 @@ def model_span(trace, t0, res, prompt_version, requested):
               requested=requested)
 
 
-def run_agent(q, llm, tools, prompt, prompt_version, max_steps, trace):
-    t0 = time.perf_counter()
+def run_agent(q, llm, tools, prompt, prompt_version, max_steps, trace, column_docs=False, reask=None):
+    """column_docs: 도구 설명에 열 설명을 넣을지(조치 A1). reask: 글로 답했을 때 보낼 재제출 요청 문구(조치 B1)."""
     trace.add("question", now_iso(), 0.0, text=q["question"])
-    specs = tc.tool_specs_for_model(tools.table_columns) + [ANSWER_SPEC]
+    specs = tc.tool_specs_for_model(tools.table_columns, tools.column_docs() if column_docs else None) + [ANSWER_SPEC]
     messages = [{"role": "system", "content": prompt}, {"role": "user", "content": q["question"]}]
 
-    for _ in range(max_steps):
+    for i in range(max_steps):
         started = now_iso()
         res = llm.chat(messages, tools=specs)
         msg = res["message"]
@@ -153,7 +153,11 @@ def run_agent(q, llm, tools, prompt, prompt_version, max_steps, trace):
         model_span(trace, started, res, prompt_version, ",".join(names) if calls else "answer")
         messages.append(msg)
 
-        if not calls:  # 도구 요청 없이 글로 답함: 글 속 JSON을 읽어 보고, 값이 없으면 보류
+        if not calls and reask and i < max_steps - 1:
+            # 도구 요청 없이 글로 답함: 호출 횟수가 남았으면 answer 도구로 다시 제출하라고 요청한다
+            messages.append({"role": "user", "content": reask})
+            continue
+        if not calls:  # 마지막 호출까지 글로 답함: 글 속 JSON을 읽어 보고, 값이 없으면 보류
             obj = parse_json_text(msg.get("content", "")) or {}
             ans = make_answer(obj.get("final_value"), obj.get("answer_text") or msg.get("content", ""),
                               obj.get("citations"), obj.get("abstained"))
@@ -210,10 +214,11 @@ def main(argv=None):
     cache_dir = args.cache_dir or cfg.get("cache_dir", "outputs/llm_cache")
     pcfg = cfg["prompts"][args.mode]
     prompt = Path(pcfg["path"]).read_text(encoding="utf-8")
+    reask = Path(pcfg["reask_path"]).read_text(encoding="utf-8").strip() if pcfg.get("reask_path") else None
     llm = LLMClient(cfg, cache_dir, replay=args.replay)
 
     tools = None
-    inputs = [args.config, args.questions, pcfg["path"]]
+    inputs = [args.config, args.questions, pcfg["path"]] + ([pcfg["reask_path"]] if reask else [])
     if args.mode == "agent":
         from agent.tools import Tools
         tools = Tools(cfg["kb_dir"], cfg["search"]["k"])
@@ -237,7 +242,8 @@ def main(argv=None):
             t0 = time.perf_counter()
             try:
                 if args.mode == "agent":
-                    ans = run_agent(q, llm, tools, prompt, pcfg["version"], cfg["max_steps"], trace)
+                    ans = run_agent(q, llm, tools, prompt, pcfg["version"], cfg["max_steps"], trace,
+                                    column_docs=cfg.get("tool_column_docs", False), reask=reask)
                 else:
                     ans = run_baseline(q, llm, prompt, pcfg["version"], trace)
             except CacheMiss as e:

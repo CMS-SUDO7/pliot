@@ -38,7 +38,8 @@ TOOL_CONTRACTS = {
         "input": {
             "type": "object",
             "properties": {
-                "filters": {"type": "object", "description": "조건. 예 {\"product\": \"일반상환학자금_등록금\", \"loan_year\": 2015}"},
+                "filters": {"type": "object", "description": "조건. 값은 표에 저장된 형식 그대로 적는다. "
+                                                             "예 {\"product\": \"일반상환학자금_등록금\", \"loan_year\": 2015, \"loan_term\": 1}"},
                 "columns": {"type": "array", "items": {"type": "string"}, "description": "돌려받을 열 이름 목록"},
             },
             "required": ["filters", "columns"],
@@ -65,12 +66,18 @@ TOOL_CONTRACTS = {
 TOOL_NAMES = tuple(TOOL_CONTRACTS)
 
 
-def tool_specs_for_model(table_columns=None):
-    """Ollama /api/chat 의 tools 인자 형식. 표 열 이름을 query_table 설명에 넣는다."""
+def tool_specs_for_model(table_columns=None, column_docs=None):
+    """Ollama /api/chat 의 tools 인자 형식.
+
+    column_docs(열마다 타입, 단위, 뜻, 값 형식)가 있으면 query_table 설명에 넣고,
+    없으면 열 이름만 넣는다(agent-v1 동작).
+    """
     specs = []
     for name, c in TOOL_CONTRACTS.items():
         desc = c["description"]
-        if name == "query_table" and table_columns:
+        if name == "query_table" and column_docs:
+            desc += "\n열 설명:\n" + column_docs
+        elif name == "query_table" and table_columns:
             desc += " 사용할 수 있는 열: " + ", ".join(table_columns)
         specs.append({"type": "function", "function": {"name": name, "description": desc, "parameters": c["input"]}})
     return specs

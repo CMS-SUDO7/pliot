@@ -23,7 +23,12 @@ model:
 
 cache_dir: outputs/llm_cache
 
+# 조치 A1(도구 정의): query_table 설명에 열의 타입, 단위, 뜻, 값 형식을 넣는다 (개선 전 agent-v1은 false)
+tool_column_docs: true
+
 # 프롬프트 파일과 버전 (prompt_version 은 실행 기록에 남는다)
+# 개선 전: agent: {version: agent-v1, path: prompts/agent_v1.md}
+# 조치 B1·C1: agent-v2 (풀이 순서, 제출 형식), reask_path 는 글로 답했을 때 보내는 재제출 요청
 prompts:
-  agent: {version: agent-v1, path: prompts/agent_v1.md}
+  agent: {version: agent-v2, path: prompts/agent_v2.md, reask_path: prompts/agent_v2_reask.md}
   baseline: {version: baseline-v1, path: prompts/baseline_v1.md}
