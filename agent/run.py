@@ -20,7 +20,7 @@ from pathlib import Path
 import yaml
 
 from agent import tool_contracts as tc
-from agent.llm import CacheMiss, LLMClient
+from agent.model_client import CacheMiss, LLMClient
 
 # 모델이 최종 답을 낼 때 부르는 함수. 도구가 아니라 에이전트 루프를 끝내는 신호이다
 ANSWER_SPEC = {

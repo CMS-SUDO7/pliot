@@ -1,0 +1,17 @@
+# 원인 분류 설정 (요구사항 7, 8)
+# python -m rca.check --config configs/rca.yaml
+
+root_causes: [검색, 추론, 계산, 프롬프트, 도구 정의]
+
+# 원인 분류 파일과, 그 파일이 분류해야 하는 실행 폴더(failures.csv와 traces/가 있는 곳)
+analyses:
+  - path: outputs/rca/failure_analysis.csv          # 개선 전 dev, eval
+    runs: {dev: outputs/dev_before, eval: outputs/eval_before}
+    required: true
+  - path: outputs/rca/failure_analysis_after.csv    # 개선 후 eval (5일차에 생김)
+    runs: {eval: outputs/eval_after}
+    required: false
+
+# analyst 는 README.md 의 `모듈 2: <이름>` 담당자와 달라야 한다.
+# 개인 진행이라 README 에 모듈 담당자 줄이 없으면 이 비교는 생략한다(미션 9번 [개인 진행시 생략]).
+readme: README.md

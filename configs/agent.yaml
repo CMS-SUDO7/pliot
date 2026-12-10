@@ -8,7 +8,7 @@ search:
 # 에이전트 루프
 max_steps: 6      # 질문 하나에 허용하는 모델 호출 횟수 상한
 
-# 모델 호출 (agent/llm.py 한 모듈만 거친다)
+# 모델 호출 (agent/model_client.py 한 모듈만 거친다)
 model:
   host: http://localhost:11434
   name: qwen2.5:7b
