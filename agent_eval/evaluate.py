@@ -31,7 +31,7 @@ FLAG_ORDER = ("wrong_answer", "not_grounded", "trace_incomplete", "citation_inva
 
 
 def utc_now():
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
 
 
 def sha256_file(path):
